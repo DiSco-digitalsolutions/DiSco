@@ -550,7 +550,7 @@ html{background:#171126;scroll-behavior:smooth}body{background:#171126;color:#f8
 .film-continue{display:inline-flex;align-items:center;gap:28px;margin-top:34px;padding:15px 20px;background:var(--lime);color:#171126;font:700 11px var(--mono);letter-spacing:.1em;transition:transform .25s,box-shadow .25s}
 .film-continue:hover{transform:translateY(-4px);box-shadow:5px 5px 0 #ffffff35}
 .film-progress{width:min(240px,24vw);height:2px;background:#ffffff35;overflow:hidden}.film-progress i{display:block;width:0;height:100%;background:var(--lime)}
-.film-intro.playing .film-progress i{animation:filmProgress 19s linear forwards}
+.film-intro.playing .film-progress i{animation:filmProgress 16s linear forwards}
 @keyframes filmProgress{to{width:100%}}
 .film-orb{position:absolute;border-radius:50%;filter:blur(1px);pointer-events:none;z-index:1;opacity:.7}
 .film-orb-a{width:clamp(240px,38vw,520px);aspect-ratio:1;right:-9%;top:20%;background:radial-gradient(circle at 32% 28%,#ffb2a0,#ed6f9c 35%,#7656ef 72%,transparent 73%);opacity:.22;animation:filmFloat 11s ease-in-out infinite alternate}
@@ -772,14 +772,30 @@ if('IntersectionObserver' in window&&!window.matchMedia('(prefers-reduced-motion
  if(reduced){show(0);return;}
  intro.classList.add('playing');
  show(0);
- [4.4,8.8,13.2].forEach((seconds,index)=>{
+ // Type the opening copy in sequence, with a quicker, readable rhythm.
+ const firstScene=scenes[0];
+ const typeTargets=[firstScene.querySelector('.film-kicker'),firstScene.querySelector('h1'),firstScene.querySelector('p')].filter(Boolean);
+ const typeText=(el,delay)=>{
+   const full=el.textContent;
+   el.textContent='';
+   let pos=0;
+   const tick=()=>{
+     if(userTookControl)return;
+     el.textContent=full.slice(0,pos+1);
+     pos++;
+     if(pos<full.length)timers.push(setTimeout(tick,16));
+   };
+   timers.push(setTimeout(tick,delay));
+ };
+ typeTargets.forEach((el,i)=>typeText(el,i===0?180:i===1?650:1500));
+ [3.8,7.6,11.4].forEach((seconds,index)=>{
    timers.push(setTimeout(()=>show(index+1),seconds*1000));
  });
  timers.push(setTimeout(()=>{
    if(finished||userTookControl)return;
    finished=true;
    destination.scrollIntoView({behavior:'smooth',block:'start'});
- },18200));
+ },15200));
  const takeControl=()=>{
    if(finished||userTookControl)return;
    userTookControl=true;clear();
