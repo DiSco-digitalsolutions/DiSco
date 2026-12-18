@@ -745,6 +745,25 @@ body{background:var(--paper);color:var(--ink)}
   visibility:visible!important;
 }
 
+
+/* Final smoothness pass: no max-height tween, blur tween or competing headline keyframes. */
+.film-scenes{display:flex!important;flex-direction:column;align-items:stretch;justify-content:center;gap:clamp(22px,3.5vh,38px);padding:clamp(28px,5vh,54px) 0;max-width:1120px}
+.film-scene{
+  position:absolute!important;inset-inline:0;max-width:980px;max-height:none!important;overflow:visible!important;
+  opacity:0!important;visibility:hidden!important;pointer-events:none;
+  transform:translate3d(0,18px,0)!important;filter:none!important;
+  transition:opacity .72s cubic-bezier(.22,.61,.36,1),transform .82s cubic-bezier(.22,.61,.36,1)!important;
+  will-change:opacity,transform;
+}
+.film-scene.is-active,.film-scene.is-shown{
+  position:relative!important;inset-inline:auto;opacity:1!important;visibility:visible!important;
+  transform:translate3d(0,0,0)!important;filter:none!important;pointer-events:auto;
+}
+.film-scene h1,.film-scene h2,.film-scene p,.film-scene .film-link,.film-scene .film-continue{animation:none!important}
+.film-scene.is-shown h1,.film-scene.is-shown h2,.film-scene.is-shown p,.film-scene.is-shown .film-link,.film-scene.is-shown .film-continue{opacity:1!important;visibility:visible!important}
+.film-intro{height:auto!important;min-height:100svh;max-height:none!important;overflow:visible!important}
+@media(max-width:760px){.film-scenes{gap:24px;padding:30px 0}.film-scene h1,.film-scene h2{font-size:clamp(34px,9vw,56px);line-height:1.06}}
+@media(prefers-reduced-motion:reduce){.film-scene,.film-scene.is-active,.film-scene.is-shown{position:relative!important;opacity:1!important;visibility:visible!important;transform:none!important;transition:none!important}}
 </style>
 </head>
 <body>
@@ -890,7 +909,7 @@ if('IntersectionObserver' in window&&!window.matchMedia('(prefers-reduced-motion
  else play();
 })();
 
-/* Type the complete story without interrupting on touch; keep earlier scenes visible. */
+/* Smooth cinematic story: batch text updates and avoid animated height/layout. */
 (function(){
  const intro=document.getElementById('film-intro');
  const destination=document.getElementById('services');
@@ -898,49 +917,73 @@ if('IntersectionObserver' in window&&!window.matchMedia('(prefers-reduced-motion
  const scenes=[...intro.querySelectorAll('.film-scene')];
  const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
  const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
- const showScene=index=>{
+ const frame=()=>new Promise(resolve=>requestAnimationFrame(()=>resolve()));
+ const showScene=async index=>{
    scenes.forEach((scene,i)=>{
-     if(i<index){scene.classList.remove('is-active');scene.classList.add('is-shown')}
-     else if(i===index){scene.classList.add('is-active');scene.classList.remove('is-shown')}
+     if(i<index){
+       scene.classList.remove('is-active');
+       scene.classList.add('is-shown');
+     }else if(i===index){
+       scene.classList.remove('is-shown');
+       scene.classList.add('is-active');
+     }else{
+       scene.classList.remove('is-active','is-shown');
+     }
    });
+   await frame();
  };
- const typeElement=(element,speed)=>{
+ const typeElement=(element,charsPerSecond)=>{
    if(!element)return Promise.resolve();
    const walker=document.createTreeWalker(element,NodeFilter.SHOW_TEXT);
-   const nodes=[];while(walker.nextNode())nodes.push({node:walker.currentNode,full:walker.currentNode.textContent});
+   const nodes=[];
+   while(walker.nextNode())nodes.push({node:walker.currentNode,full:walker.currentNode.textContent});
    nodes.forEach(item=>item.node.textContent='');
-   let nodeIndex=0,charIndex=0;
+   const total=nodes.reduce((sum,item)=>sum+[...item.full].length,0);
+   if(!total)return Promise.resolve();
+   const chars=[...nodes.map(item=>[...item.full])];
+   const duration=total/charsPerSecond*1000;
    return new Promise(resolve=>{
-     const tick=()=>{
-       if(nodeIndex>=nodes.length){resolve();return}
-       const item=nodes[nodeIndex];
-       item.node.textContent=item.full.slice(0,++charIndex);
-       if(charIndex>=item.full.length){nodeIndex++;charIndex=0}
-       if(nodeIndex>=nodes.length)resolve();else setTimeout(tick,speed);
+     let previous=-1;
+     const started=performance.now();
+     const tick=now=>{
+       const count=Math.min(total,Math.floor((now-started)/duration*total));
+       if(count!==previous){
+         previous=count;
+         let remaining=count;
+         nodes.forEach((item,i)=>{
+           const take=Math.min(chars[i].length,remaining);
+           item.node.textContent=chars[i].slice(0,take).join('');
+           remaining-=take;
+         });
+       }
+       if(count>=total){resolve();return}
+       requestAnimationFrame(tick);
      };
-     tick();
+     requestAnimationFrame(tick);
    });
  };
  const play=async()=>{
    intro.classList.add('playing');
    for(let i=0;i<scenes.length;i++){
-     showScene(i);
+     await showScene(i);
      const scene=scenes[i];
-     await typeElement(scene.querySelector('.film-kicker'),15);
-     await typeElement(scene.querySelector('h1,h2'),21);
-     await typeElement(scene.querySelector('p'),15);
-     await wait(650);
+     await typeElement(scene.querySelector('.film-kicker'),58);
+     await typeElement(scene.querySelector('h1,h2'),72);
+     await typeElement(scene.querySelector('p'),64);
+     await wait(520);
    }
    intro.classList.add('film-complete');
-   await wait(900);
-   destination.scrollIntoView({behavior:reduced?'auto':'smooth',block:'start'});
+   await wait(700);
+   destination.scrollIntoView({behavior:'smooth',block:'start'});
  };
- if(reduced){scenes.forEach(scene=>scene.classList.add('is-active'));return}
+ if(reduced){
+   scenes.forEach(scene=>scene.classList.add('is-active','is-shown'));
+   return;
+ }
  play();
  intro.querySelector('.film-continue')?.addEventListener('click',event=>{
    event.preventDefault();
    destination.scrollIntoView({behavior:'smooth',block:'start'});
  });
-})();;
-</script>
+})();</script>
 </body></html>
