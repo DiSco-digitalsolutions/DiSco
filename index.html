@@ -530,11 +530,72 @@ body{background:#fff7eb}
 }
 
 .contact-direct-icon.email-mark svg{width:23px;height:23px;display:block;flex:0 0 auto}
+
+/* CINEMATIC DiSco STORY — one visual language throughout */
+:root{--ink:#f8f3ff;--paper:#171126;--orange:#ff795f;--pink:#f49bc8;--lime:#dfff78;--blue:#7665ff;--line:#ffffff2b}
+html{background:#171126;scroll-behavior:smooth}body{background:#171126;color:#f8f3ff}
+.topbar{border-color:#ffffff28}.logo,.nav,.nav a{color:#f8f3ff}.nav-cta{border-color:#ffffff80}
+.film-intro{height:100svh;min-height:680px;max-height:1000px;position:relative;overflow:hidden;background:radial-gradient(ellipse at 75% 45%,#443078 0%,#24183c 42%,#151020 78%);color:#fff;display:flex;flex-direction:column;justify-content:space-between;padding:26px clamp(20px,5vw,76px);isolation:isolate}
+.film-grain{position:absolute;inset:0;z-index:-1;opacity:.11;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.35'/%3E%3C/svg%3E");pointer-events:none}
+.film-top,.film-bottom{display:flex;align-items:center;justify-content:space-between;gap:16px;font:10px var(--mono);letter-spacing:.13em;color:#ffffffa6;text-transform:uppercase;position:relative;z-index:3}
+.film-logo{font:800 29px var(--sans);letter-spacing:-.09em;color:#fff}.film-scenes{position:relative;flex:1;display:grid;align-items:center;max-width:1120px;width:100%;margin:auto;z-index:2}
+.film-scene{grid-area:1/1;opacity:0;visibility:hidden;transform:translateY(38px) scale(.985);transition:opacity .9s ease,transform 1s cubic-bezier(.2,.7,.2,1),visibility .9s;max-width:980px}
+.film-scene.is-active{opacity:1;visibility:visible;transform:translateY(0) scale(1)}
+.film-kicker{display:block;font:11px var(--mono);letter-spacing:.18em;color:var(--lime);margin-bottom:26px}
+.film-scene h1,.film-scene h2{font-size:clamp(48px,8.5vw,118px);line-height:.94;letter-spacing:-.085em;font-weight:800;margin:0;max-width:1000px}
+.film-scene h1{max-width:900px}.film-scene h2 i{font-style:normal;color:var(--pink)}.film-scene h2 em{font-style:normal;color:var(--lime)}
+.film-scene p{font-size:clamp(15px,1.6vw,19px);line-height:1.65;color:#e2d9f3;margin:28px 0 0;max-width:490px}
+.film-link{display:flex;justify-content:space-between;align-items:center;width:min(440px,100%);padding:17px 20px;border:1px solid #ffffff75;border-radius:4px;margin-top:34px;font:12px var(--mono);letter-spacing:.06em;background:#ffffff0b}
+.film-link b{font-size:22px;color:var(--lime)}
+.film-continue{display:inline-flex;align-items:center;gap:28px;margin-top:34px;padding:15px 20px;background:var(--lime);color:#171126;font:700 11px var(--mono);letter-spacing:.1em;transition:transform .25s,box-shadow .25s}
+.film-continue:hover{transform:translateY(-4px);box-shadow:5px 5px 0 #ffffff35}
+.film-progress{width:min(240px,24vw);height:2px;background:#ffffff35;overflow:hidden}.film-progress i{display:block;width:0;height:100%;background:var(--lime)}
+.film-intro.playing .film-progress i{animation:filmProgress 19s linear forwards}
+@keyframes filmProgress{to{width:100%}}
+.film-orb{position:absolute;border-radius:50%;filter:blur(1px);pointer-events:none;z-index:1;opacity:.7}
+.film-orb-a{width:clamp(240px,38vw,520px);aspect-ratio:1;right:-9%;top:20%;background:radial-gradient(circle at 32% 28%,#ffb2a0,#ed6f9c 35%,#7656ef 72%,transparent 73%);opacity:.22;animation:filmFloat 11s ease-in-out infinite alternate}
+.film-orb-b{width:clamp(130px,18vw,240px);aspect-ratio:1;right:22%;bottom:5%;border:1px solid #dfff7860;box-shadow:0 0 0 25px #dfff780b,0 0 0 50px #dfff7808;animation:filmSpin 26s linear infinite}
+@keyframes filmFloat{to{transform:translate(-35px,24px) rotate(18deg)}}@keyframes filmSpin{to{transform:rotate(360deg)}}
+.hero,.ticker,#about{display:none!important}
+.services{background:linear-gradient(135deg,#211735,#332052 55%,#42285f)!important;color:#fff;padding:110px 0}
+.services:before,.services:after{display:none!important}
+.services .section-head h2,.services-top h2{color:#fff}
+.services .section-head p,.services-intro p{color:#d8cde9}
+.service-card{background:#2b2041!important;color:#fff!important;border:1px solid #ffffff28!important;box-shadow:0 18px 50px #09061135}
+.service-card:nth-child(2),.service-card:nth-child(5){background:#38234d!important}
+.service-card:nth-child(3){background:#27234d!important}
+.service-card:nth-child(4){background:#49283f!important}
+.service-card-last{background:linear-gradient(135deg,#6552db,#9a4f9e)!important}
+.service-card h3{color:#fff!important}.service-card p,.service-card-top{color:#e3d9f0!important}
+.service-pills span{border-color:#ffffff55!important;color:#fff!important}
+.work{background:#171126!important;color:#fff;padding-top:100px;padding-bottom:100px}
+.work .project-meta h3,.work .work-intro h2{color:#fff!important}.work .project-meta p,.work .project-feature,.work-intro p{color:#c5b9d7!important}
+.project{border-color:#ffffff22!important}.project-link{border-color:#ffffff70!important;color:#fff!important}
+.approach{background:#29203f!important;color:#fff}.approach h2,.approach .step h3{color:#fff!important}.approach .step p,.approach .step small{color:#d6cce5!important}.approach .steps,.approach .step{border-color:#ffffff35!important}.approach:after{color:#ffffff0a!important}
+.contact{background:linear-gradient(125deg,#4c337d,#7044a1 60%,#9b4d83)!important;color:#fff}
+.contact h2 span{color:transparent!important;-webkit-text-stroke-color:#fff!important}
+.contact-direct-link{border-color:#ffffff75!important;color:#fff!important}.contact-direct-link:hover{background:var(--lime)!important;color:#171126!important}
+.footer{border-color:#ffffff45!important;color:#e5d9f3!important}.footer .logo{color:#fff!important}
+.talk-panel{background:#251a38!important;color:#fff!important;box-shadow:10px 10px 0 #f49bc8!important;border-color:#ffffff35!important}
+.talk-copy,.talk-foot{color:#d2c5e1!important}.talk-panel h2 span{color:var(--lime)!important}.talk-close{color:#fff;border-color:#ffffff66}.talk-choice{background:#f49bc8;color:#171126}.talk-whatsapp{background:#dfff78}
+@media(max-width:760px){.film-intro{min-height:620px;padding:19px 19px 22px}.film-top{font-size:8px}.film-top span:nth-child(2){display:none}.film-logo{font-size:25px}.film-scene h1,.film-scene h2{font-size:clamp(46px,12vw,76px)}.film-scene p{font-size:15px;margin-top:21px}.film-kicker{font-size:9px;margin-bottom:20px}.film-orb-a{right:-32%;top:27%;opacity:.18}.film-orb-b{right:8%;bottom:10%}.film-progress{width:23vw}.services{padding:76px 0!important}.work{padding-top:68px!important;padding-bottom:68px!important}}
+@media(prefers-reduced-motion:reduce){.film-scene{transition:none}.film-orb,.film-progress i{animation:none!important}.film-intro.playing .film-progress i{width:100%}}
 </style>
 </head>
 <body>
 <header class="wrap topbar"><a class="logo" href="#home">DiSco<sup></sup></a><nav class="nav"><a href="#about">ABOUT</a><a href="#services">SERVICES</a><a href="#work">OUR WORK</a><a class="nav-cta js-talk-open" href="#contact" aria-haspopup="dialog" aria-controls="talk-options">LET'S TALK ↗</a></nav></header>
 <main id="home">
+<section class="film-intro" id="film-intro" aria-label="DiSco introduction">
+  <div class="film-grain"></div><div class="film-top"><a class="film-logo" href="#film-intro">DiSco</a><span>INDEPENDENT DIGITAL STUDIO · INDIA</span><span class="film-count">A BETTER WAY TO BE SEEN</span></div>
+  <div class="film-scenes">
+    <article class="film-scene scene-one is-active"><span class="film-kicker">YOUR BUSINESS HAS A STORY</span><h1 class="film-type" data-text="Every business has something worth sharing.">Every business has something worth sharing.</h1><p>But explaining it all, every single time, isn't easy.</p></article>
+    <article class="film-scene scene-two"><span class="film-kicker">THE OLD WAY IS HARD WORK</span><h2>Cards get lost.<br>Words get repeated.<br><i>Opportunities move on.</i></h2><p>One simple introduction shouldn't take so much effort.</p></article>
+    <article class="film-scene scene-three"><span class="film-kicker">MEET YOUR NEW INTRODUCTION</span><h2>A single link.<br><em>A bigger impression.</em></h2><p>One place to show what you do, tell your story and help people find you.</p><div class="film-link"><span>yourbusiness.com</span><b>↗</b></div></article>
+    <article class="film-scene scene-four"><span class="film-kicker">MAKE YOUR BUSINESS EASY TO REMEMBER</span><h2>One link can elevate your business identity in this modern world.</h2><p>Make every introduction count. Make your business easier to discover.</p><a class="film-continue" href="#services">DISCOVER WHAT WE DO <b>↓</b></a></article>
+  </div>
+  <div class="film-bottom"><span>SCROLL TO EXPLORE</span><span class="film-progress"><i></i></span><span>01 — 04</span></div>
+  <div class="film-orb film-orb-a"></div><div class="film-orb film-orb-b"></div>
+</section>
 <section class="wrap hero"><div class="hero-copy"><div class="hero-kicker eyebrow"><i class="dot"></i> DIGITAL SOLUTIONS STUDIO · INDIA</div><h1><span>Ideas</span><span class="outline">in motion.</span></h1><div class="hero-bottom"><p>Big ideas deserve more than a basic website. We make digital experiences people remember.</p><a class="round-link" href="#about" aria-label="Explore DiSco">↘</a></div></div><div class="art-stage" aria-hidden="true"><div class="shape-orbit"><div class="shape-ring"></div><div class="shape-ring two"></div><div class="shape-core"><div class="shape-cut"></div></div><span class="spark one">✳</span><span class="spark two">✳</span></div><div class="art-note">Good ideas deserve<br>good digital homes.</div></div></section>
 <div class="ticker" aria-label="Our services"><div class="ticker-track"><span>WEB DEVELOPMENT <b>✳</b></span><span>CREATIVE DESIGN <b>✳</b></span><span>AI SOLUTIONS <b>✳</b></span><span>DIGITAL EXPERIENCES <b>✳</b></span><span>WEB DEVELOPMENT <b>✳</b></span><span>CREATIVE DESIGN <b>✳</b></span><span>AI SOLUTIONS <b>✳</b></span><span>DIGITAL EXPERIENCES <b>✳</b></span></div></div>
 <section class="wrap section" id="about"><div class="section-head reveal"><div><div class="eyebrow">01 / A LITTLE ABOUT US</div><h2>Not just online.<br><span style="color:var(--orange)">Unforgettable.</span></h2></div><p>Good design gets attention. A great digital experience makes people stay, explore and take action.</p></div><div class="about-grid reveal"><div class="about-big">We make your ideas <em>impossible to scroll past.</em></div><div class="about-side"><div class="eyebrow">THE DiSco WAY</div>DiSco brings businesses and the right creative and technical talent together. From the first idea to the final experience, we coordinate the process so you can focus on moving your business forward.<br><span class="about-stamp">We turn ideas into digital experiences.</span></div></div></section>
@@ -644,5 +705,19 @@ if('IntersectionObserver' in window&&!window.matchMedia('(prefers-reduced-motion
  }),{threshold:.16});
  serviceRows.forEach((row,i)=>{row.style.transitionDelay=(i%2)*70+'ms';serviceObserver.observe(row)});
 }else{serviceRows.forEach(row=>row.classList.add('service-in'))}
+
+/* Cinematic intro: timed title cards, then reveal the services section */
+(function(){
+ const intro=document.getElementById('film-intro');if(!intro)return;
+ const scenes=[...intro.querySelectorAll('.film-scene')];const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ let current=0, timers=[];
+ function show(n){scenes.forEach((s,i)=>s.classList.toggle('is-active',i===n));current=n;}
+ if(!reduced){
+   intro.classList.add('playing');
+   [0,5,10,15].forEach((delay,i)=>timers.push(setTimeout(()=>show(i),delay*1000)));
+   timers.push(setTimeout(()=>{document.getElementById('services')?.scrollIntoView({behavior:'smooth',block:'start'});},21000));
+ }else{show(0)}
+ intro.querySelector('.film-continue')?.addEventListener('click',()=>timers.forEach(clearTimeout));
+})();
 </script>
 </body></html>
