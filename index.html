@@ -1512,6 +1512,26 @@ html body .contact::after{
  box-shadow:none!important;
 }
 
+
+/* Playful two-stage Selected Projects title reveal */
+.work-title{font-family:var(--display)!important;font-weight:800!important;letter-spacing:-.078em!important;line-height:.91!important}
+.work-title .work-type-line{display:inline-block;white-space:nowrap}
+.work-title .work-type-accent{opacity:0;transform-origin:50% 80%;will-change:transform,opacity}
+.work-title .work-type-accent.created-bounce-in{
+ animation:createdPopIn 1.05s cubic-bezier(.2,1.55,.42,1) both!important;
+}
+@keyframes createdPopIn{
+ 0%{opacity:0;transform:translateY(48px) scale(.55,.72) rotate(-5deg);letter-spacing:-.16em}
+ 48%{opacity:1;transform:translateY(-10px) scale(1.12,.86) rotate(2deg);letter-spacing:-.07em}
+ 68%{transform:translateY(4px) scale(.94,1.08) rotate(-1deg)}
+ 84%{transform:translateY(-3px) scale(1.025,.98) rotate(.3deg)}
+ 100%{opacity:1;transform:translateY(0) scale(1) rotate(0);letter-spacing:inherit}
+}
+@media(prefers-reduced-motion:reduce){
+ .work-title .work-type-accent{opacity:1!important;transform:none!important}
+ .work-title .work-type-accent.created-bounce-in{animation:none!important}
+}
+
 </style>
 </head>
 <body>
@@ -1603,7 +1623,7 @@ html body .contact::after{
 <div class="ticker" aria-label="DiSco capabilities"><div class="ticker-track"><span>WEB DEVELOPMENT <b>✳</b></span><span>CREATIVE DESIGN <b>✳</b></span><span>AI SOLUTIONS <b>✳</b></span><span>DIGITAL EXPERIENCES <b>✳</b></span><span>WEB DEVELOPMENT <b>✳</b></span><span>CREATIVE DESIGN <b>✳</b></span><span>AI SOLUTIONS <b>✳</b></span><span>DIGITAL EXPERIENCES <b>✳</b></span></div></div>
 <section class="work" id="work">
  <div class="wrap">
-  <div class="work-head reveal"><div><div class="eyebrow">02 / SELECTED PROJECTS</div><h2 aria-label="Here’s what we’ve created"><span class="work-type-line" data-text="Here’s what">Here’s what</span><br><span class="work-type-line work-type-accent" data-text="we’ve created.">we’ve created.</span></h2></div><p>Here are some websites our team has made. Tap any project to see the live website.</p></div>
+  <div class="work-head reveal"><div><div class="eyebrow">02 / SELECTED PROJECTS</div><h2 class="work-title" aria-label="Here’s what we have created"><span class="work-type-line" data-text="Here’s what we have">Here’s what we have</span><br><span class="work-type-line work-type-accent" data-text="created.">created.</span></h2></div><p>Here are some websites our team has made. Tap any project to see the live website.</p></div>
   <div class="project-list" aria-label="Selected projects">
    <a class="project" href="https://sipster-bevarages.onrender.com/" target="_blank" rel="noopener" aria-label="View Sipster live website">
     <span class="project-top"><span>01 / TEAM PROJECT</span><b>↗</b></span>
@@ -1680,26 +1700,30 @@ html body .contact::after{
    if(workRevealPlayed)return;
    workRevealPlayed=true;
    if(reduced){workSection.classList.add('work-reveal-complete','work-cards-dealt');return;}
-   workLines.forEach(line=>line.textContent='');
-   const strings=workLines.map(line=>line.dataset.text||'');
-   let lineIndex=0,charIndex=0;
-   const typeNext=()=>{
-    if(lineIndex>=workLines.length){
-     workSection.classList.add('work-highlight-pop');
-     workSection.classList.add('work-reveal-complete');
-     setTimeout(()=>{
-      workSection.classList.remove('work-highlight-pop');
-      workSection.classList.add('work-cards-dealt');
-     },850);
+   workLines.forEach(line=>{line.textContent='';line.classList.remove('created-bounce-in')});
+   const firstLine=workLines[0],createdLine=workLines[1];
+   const firstText=firstLine.dataset.text||'Here’s what we have';
+   const createdText=createdLine.dataset.text||'created.';
+   let charIndex=0;
+   const typeFirstLine=()=>{
+    if(charIndex<firstText.length){
+     firstLine.textContent+=firstText.charAt(charIndex++);
+     setTimeout(typeFirstLine,48);
      return;
     }
-    const line=workLines[lineIndex];
-    line.textContent+=strings[lineIndex].charAt(charIndex);
-    charIndex++;
-    if(charIndex>=strings[lineIndex].length){lineIndex++;charIndex=0;}
-    setTimeout(typeNext,42);
+    setTimeout(()=>{
+     createdLine.textContent=createdText;
+     requestAnimationFrame(()=>createdLine.classList.add('created-bounce-in'));
+     setTimeout(()=>{
+      workSection.classList.add('work-highlight-pop','work-reveal-complete');
+      setTimeout(()=>{
+       workSection.classList.remove('work-highlight-pop');
+       workSection.classList.add('work-cards-dealt');
+      },850);
+     },760);
+    },260);
    };
-   typeNext();
+   typeFirstLine();
   };
   const workObserver=new IntersectionObserver(entries=>{
    if(entries.some(entry=>entry.isIntersecting)){
