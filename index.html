@@ -1073,6 +1073,105 @@ header.topbar{position:relative!important;z-index:20!important}
  #film-intro .film-scene p{font-size:13px!important;max-width:94%!important}
 }
 
+
+/* FINAL STACKED-CARD INTRO — scroll-led overlap, inspired by the reference */
+#film-intro{
+ height:auto!important;min-height:0!important;max-height:none!important;
+ display:block!important;overflow:visible!important;position:relative!important;
+ padding:clamp(22px,4vh,42px) clamp(14px,4vw,58px) 12vh!important;
+ background:linear-gradient(125deg,#ff6846 0%,#ff986c 48%,#ffb5c2 100%)!important;
+ color:#191817!important;isolation:isolate!important
+}
+#film-intro:before,#film-intro:after{display:none!important;content:none!important}
+#film-intro .film-scenes{
+ display:block!important;position:relative!important;width:min(100%,1160px)!important;
+ max-width:1160px!important;margin:0 auto!important;padding:0 0 4vh!important;
+ overflow:visible!important;isolation:isolate!important;z-index:2!important
+}
+#film-intro .film-scene{
+ position:sticky!important;top:7svh!important;inset-block:auto!important;
+ display:flex!important;flex-direction:column!important;justify-content:center!important;
+ align-items:flex-start!important;gap:0!important;
+ width:100%!important;height:68svh!important;min-height:430px!important;max-height:680px!important;
+ margin:0 auto 24vh!important;padding:clamp(28px,5vw,76px)!important;
+ border:1px solid #19181720!important;border-radius:clamp(18px,2.4vw,34px)!important;
+ overflow:hidden!important;opacity:1!important;visibility:visible!important;
+ transform-origin:center top!important;transform-style:preserve-3d!important;
+ backface-visibility:hidden!important;will-change:transform,filter!important;
+ box-shadow:0 28px 70px #23152d28,0 5px 0 #19181712!important;
+}
+#film-intro .film-scene:nth-child(1){z-index:1!important;background:linear-gradient(135deg,#e2ff62 0%,#b8ed73 100%)!important;color:#191817!important}
+#film-intro .film-scene:nth-child(2){z-index:2!important;background:linear-gradient(135deg,#5944e8 0%,#8a5be8 100%)!important;color:#fff!important}
+#film-intro .film-scene:nth-child(3){z-index:3!important;background:linear-gradient(135deg,#ff7657 0%,#ffb1a0 100%)!important;color:#191817!important}
+#film-intro .film-scene:nth-child(4){z-index:4!important;background:linear-gradient(135deg,#191817 0%,#34234c 100%)!important;color:#fff!important}
+#film-intro .film-scene:before{
+ content:"";position:absolute;width:clamp(180px,29vw,380px);aspect-ratio:1;
+ right:-5%;top:-28%;border-radius:43% 57% 63% 37%/44% 40% 60% 56%;
+ background:linear-gradient(145deg,#ffffff85,#ffffff08);transform:rotate(24deg);
+ pointer-events:none;z-index:0
+}
+#film-intro .film-scene:after{
+ content:"";position:absolute;width:clamp(130px,20vw,260px);aspect-ratio:1;
+ right:8%;bottom:-35%;border:1px solid currentColor;border-radius:50%;
+ opacity:.18;box-shadow:0 0 0 22px #ffffff0b,0 0 0 44px #ffffff08;
+ pointer-events:none;z-index:0
+}
+#film-intro .film-scene:nth-child(2):before{background:linear-gradient(145deg,#ff9fbd88,#ffffff08)}
+#film-intro .film-scene:nth-child(3):before{background:linear-gradient(145deg,#e2ff6288,#ffffff08)}
+#film-intro .film-scene:nth-child(4):before{background:linear-gradient(145deg,#ff9fbd55,#e2ff5718)}
+#film-intro .film-scene>*{position:relative;z-index:1}
+#film-intro .film-kicker{font:600 10px var(--mono)!important;letter-spacing:.18em!important;margin:0 0 clamp(15px,2.4vh,26px)!important;color:#5944e8!important}
+#film-intro .film-scene:nth-child(2) .film-kicker,#film-intro .film-scene:nth-child(4) .film-kicker{color:#e2ff62!important}
+#film-intro .film-headline{
+ display:flex!important;flex-direction:column!important;align-items:flex-start!important;
+ gap:clamp(2px,.6vh,8px)!important;width:100%!important;max-width:930px!important;
+ margin:0!important;font-size:clamp(44px,7.8vw,108px)!important;
+ line-height:.91!important;letter-spacing:-.09em!important;font-weight:800!important;
+ text-align:left!important;text-wrap:balance!important;text-shadow:none!important
+}
+#film-intro .film-headline span,#film-intro .film-headline em{
+ display:block!important;width:auto!important;max-width:100%!important;
+ font-style:normal!important;white-space:normal!important
+}
+#film-intro .film-scene:nth-child(1) .film-headline .film-outline{-webkit-text-stroke:1.5px #191817!important;color:transparent!important}
+#film-intro .film-scene:nth-child(2){align-items:flex-end!important;text-align:right!important}
+#film-intro .film-scene:nth-child(2) .film-kicker,#film-intro .film-scene:nth-child(2) .film-headline,#film-intro .film-scene:nth-child(2) p{align-self:flex-end!important;text-align:right!important}
+#film-intro .film-scene:nth-child(2) .film-headline em{color:#e2ff62!important}
+#film-intro .film-scene:nth-child(3) .film-headline em{color:#5944e8!important}
+#film-intro .film-scene:nth-child(4) .film-headline em{color:#e2ff62!important}
+#film-intro .film-scene:nth-child(4) .film-headline .film-outline{-webkit-text-stroke:1.5px #fff!important;color:transparent!important}
+#film-intro .film-scene p{
+ max-width:520px!important;margin:clamp(16px,2.5vh,28px) 0 0!important;
+ font-size:clamp(14px,1.35vw,18px)!important;line-height:1.55!important;
+ color:inherit!important;opacity:.82!important
+}
+#film-intro .film-link{margin-top:22px!important;border-color:currentColor!important;background:#ffffff22!important;color:inherit!important}
+#film-intro .film-continue{margin-top:22px!important;background:#e2ff62!important;color:#191817!important}
+#film-intro .film-scene .film-kicker,#film-intro .film-scene .film-headline,
+#film-intro .film-scene .film-headline span,#film-intro .film-scene .film-headline em,
+#film-intro .film-scene p,#film-intro .film-scene .film-link,#film-intro .film-scene .film-continue{
+ opacity:1!important;visibility:visible!important;clip-path:none!important;
+ animation:none!important;transition:none!important;transform:none!important
+}
+#film-intro .film-bottom{position:relative!important;z-index:5;color:#191817!important;max-width:1160px;margin:0 auto!important;padding-top:0!important}
+#film-intro .film-progress{background:#19181735!important}
+#film-intro .film-progress i{background:#191817!important}
+#film-intro .film-orb{display:none!important}
+@media(max-width:760px){
+ #film-intro{padding:18px 12px 9vh!important}
+ #film-intro .film-scene{top:5svh!important;height:64svh!important;min-height:410px!important;max-height:540px!important;margin-bottom:22vh!important;padding:25px 21px!important;border-radius:21px!important}
+ #film-intro .film-headline{font-size:clamp(34px,9.4vw,58px)!important;line-height:.96!important;gap:5px!important}
+ #film-intro .film-kicker{font-size:8px!important;letter-spacing:.13em!important;margin-bottom:17px!important}
+ #film-intro .film-scene p{font-size:13px!important;line-height:1.5!important;max-width:94%!important;margin-top:17px!important}
+ #film-intro .film-scene:before{right:-18%;top:-15%;width:220px}
+ #film-intro .film-scene:after{right:2%;bottom:-38%;width:150px}
+ #film-intro .film-link{width:100%!important;max-width:100%!important}
+ #film-intro .film-bottom{font-size:8px!important;letter-spacing:.07em!important}
+}
+@media(prefers-reduced-motion:reduce){
+ #film-intro .film-scene{transform:none!important;filter:none!important}
+}
+
 </style>
 </head>
 <body>
@@ -1218,38 +1317,33 @@ if('IntersectionObserver' in window&&!window.matchMedia('(prefers-reduced-motion
  else play();
 })();
 
-/* Scroll-driven 3D deck: each incoming card pushes the previous card back. */
+/* Smooth stacked-card controller: measure each card against the next sibling. */
 (function(){
  const intro=document.getElementById('film-intro');
  if(!intro)return;
- const deck=intro.querySelector('.film-scenes');
  const cards=[...intro.querySelectorAll('.film-scene')];
- if(!deck||!cards.length)return;
+ if(!cards.length)return;
  const clamp=(v,min,max)=>Math.max(min,Math.min(max,v));
  let raf=0;
- const update=()=>{
+ function update(){
   raf=0;
   const vh=window.innerHeight||800;
-  const stickyTop=vh*.065;
+  const start=vh*.88,end=vh*.07;
   cards.forEach((card,i)=>{
    const next=cards[i+1];
-   let progress=0;
+   let p=0;
    if(next){
     const nextTop=next.getBoundingClientRect().top;
-    progress=clamp((vh*.92-nextTop)/(vh*.92-stickyTop),0,1);
+    p=clamp((start-nextTop)/(start-end),0,1);
    }
-   card.style.setProperty('--deck-progress',progress.toFixed(3));
    card.style.zIndex=String(i+1);
-   card.style.transform='perspective(1600px) translate3d(0,'+(-progress*22)+'px,'+(-progress*170)+'px) rotateX('+(progress*5)+'deg) scale('+(1-progress*.075)+')';
-   card.style.filter='brightness('+(1-progress*.18)+')';
+   card.style.transform='perspective(1500px) translate3d(0,'+(-p*18)+'px,'+(-p*145)+'px) rotateX('+(p*5)+'deg) scale('+(1-p*.085)+')';
+   card.style.filter='brightness('+(1-p*.2)+')';
   });
-  const first=cards[0];
-  const next=cards[1];
-  const p=next?clamp((vh*.92-next.getBoundingClientRect().top)/(vh*.92-stickyTop),0,1):0;
-  deck.style.setProperty('--stack-progress',p.toFixed(3));
- };
- const requestUpdate=()=>{if(!raf)raf=requestAnimationFrame(update)};
- window.addEventListener('scroll',requestUpdate,{passive:true});
- window.addEventListener('resize',requestUpdate,{passive:true});
+ }
+ function request(){if(!raf)raf=requestAnimationFrame(update)}
+ window.addEventListener('scroll',request,{passive:true});
+ window.addEventListener('resize',request,{passive:true});
+ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(request);
  update();
-})();;</script>
+})();</script>
