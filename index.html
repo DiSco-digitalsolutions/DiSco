@@ -1248,6 +1248,35 @@ header.topbar{position:relative!important;z-index:20!important}
 @keyframes whatWeDoCard{from{opacity:0;transform:translateY(38px) rotateX(8deg) scale(.97)}to{opacity:1;transform:translateY(0) rotateX(0) scale(1)}}
 @media(prefers-reduced-motion:reduce){#services.services-auto-enter .services-top,#services.services-auto-enter .service-card{animation:none!important}}
 
+
+/* Wider landscape cards: headline and supporting copy share the horizontal space. */
+#film-intro .film-scenes .film-scene{
+ height:48svh!important;min-height:320px!important;max-height:470px!important;
+ display:grid!important;grid-template-columns:minmax(0,1.35fr) minmax(220px,.65fr)!important;
+ grid-template-rows:auto 1fr auto!important;align-items:end!important;
+ column-gap:clamp(24px,5vw,76px)!important;row-gap:clamp(10px,1.8vh,18px)!important;
+ padding:clamp(28px,4.2vw,64px)!important
+}
+#film-intro .film-scenes .film-scene .film-kicker{grid-column:1/-1!important;align-self:start!important;margin:0 0 clamp(2px,1vh,10px)!important}
+#film-intro .film-scenes .film-scene .film-headline{grid-column:1!important;grid-row:2/4!important;align-self:center!important;max-width:100%!important;font-size:clamp(38px,6.2vw,86px)!important;line-height:.92!important;gap:clamp(2px,.5vh,7px)!important}
+#film-intro .film-scenes .film-scene>p{grid-column:2!important;grid-row:2!important;align-self:end!important;max-width:38ch!important;margin:0 0 4px!important;font-size:clamp(13px,1.15vw,16px)!important;line-height:1.5!important}
+#film-intro .film-scenes .film-scene>.film-link,#film-intro .film-scenes .film-scene>.film-continue{grid-column:2!important;grid-row:3!important;justify-self:start!important;align-self:start!important;margin:8px 0 0!important}
+#film-intro .film-scenes .film-scene:nth-child(2) .film-headline{grid-column:2!important;grid-row:2/4!important}
+#film-intro .film-scenes .film-scene:nth-child(2)>p{grid-column:1!important;grid-row:3!important;justify-self:start!important;text-align:left!important;align-self:end!important}
+@media(max-width:760px){
+ #film-intro .film-scenes .film-scene{
+  height:48svh!important;min-height:310px!important;max-height:410px!important;
+  grid-template-columns:minmax(0,1fr)!important;grid-template-rows:auto auto 1fr auto!important;
+  align-items:start!important;row-gap:clamp(9px,1.5vh,14px)!important;
+  padding:23px 21px!important
+ }
+ #film-intro .film-scenes .film-scene .film-kicker{grid-column:1!important;grid-row:1!important;margin:0 0 4px!important}
+ #film-intro .film-scenes .film-scene .film-headline{grid-column:1!important;grid-row:2!important;align-self:start!important;font-size:clamp(35px,8.8vw,58px)!important;line-height:.94!important}
+ #film-intro .film-scenes .film-scene>p{grid-column:1!important;grid-row:3!important;align-self:end!important;max-width:34ch!important;margin:0!important;font-size:13px!important;line-height:1.42!important}
+ #film-intro .film-scenes .film-scene>.film-link,#film-intro .film-scenes .film-scene>.film-continue{grid-column:1!important;grid-row:4!important;justify-self:start!important;margin:0!important}
+ #film-intro .film-scenes .film-scene:nth-child(2) .film-headline{grid-column:1!important;grid-row:2!important}
+ #film-intro .film-scenes .film-scene:nth-child(2)>p{grid-column:1!important;grid-row:3!important;text-align:right!important;justify-self:end!important}
+}
 </style>
 </head>
 <body>
