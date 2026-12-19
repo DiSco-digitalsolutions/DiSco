@@ -771,6 +771,32 @@ body{background:var(--paper);color:var(--ink)}
 .film-scene h1,.film-scene h2,.film-scene p,.film-scene .film-link,.film-scene .film-continue{animation:none!important;}
 .film-intro.playing .film-progress i{animation-duration:15.5s!important;}
 @media(prefers-reduced-motion:reduce){.film-scene,.film-scene.is-active,.film-scene.is-shown{transition:none!important;}}
+
+/* DiSco cinematic intro redesign — one viewport, aligned editorial typography. */
+#film-intro{height:100svh!important;min-height:620px!important;max-height:900px!important;overflow:hidden!important;padding:24px clamp(20px,6vw,84px)!important;display:flex!important;flex-direction:column!important;justify-content:space-between!important;background:linear-gradient(118deg,#ff6743 0%,#ff805c 48%,#ffb0b6 100%)!important;color:#191817!important}
+#film-intro .film-top,#film-intro .film-bottom{color:#191817!important;z-index:4}
+#film-intro .film-logo{color:#191817!important}
+#film-intro .film-scenes{position:relative!important;display:block!important;flex:1!important;width:100%!important;max-width:1160px!important;min-height:0!important;margin:auto!important;padding:0!important;overflow:hidden!important}
+#film-intro .film-scene{position:absolute!important;inset:0!important;width:100%!important;max-width:none!important;height:100%!important;max-height:none!important;margin:0!important;padding:0!important;display:flex!important;flex-direction:column!important;justify-content:center!important;align-items:flex-start!important;gap:clamp(12px,2.2vh,24px)!important;overflow:hidden!important;opacity:0!important;visibility:hidden!important;pointer-events:none!important;transform:translate3d(0,22px,0)!important;transition:opacity .72s ease,transform .9s cubic-bezier(.16,1,.3,1),visibility .72s!important}
+#film-intro .film-scene.is-active{opacity:1!important;visibility:visible!important;pointer-events:auto!important;transform:translate3d(0,0,0)!important}
+#film-intro .film-kicker{font-size:clamp(9px,1vw,12px)!important;letter-spacing:.22em!important;color:#5140cb!important;margin:0 0 clamp(6px,1.5vh,16px)!important}
+#film-intro .film-headline{display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:0!important;width:100%!important;max-width:1100px!important;margin:0!important;font-size:clamp(48px,9.3vw,124px)!important;line-height:.88!important;letter-spacing:-.085em!important;font-weight:900!important;text-align:left!important;text-wrap:balance!important;color:#191817!important}
+#film-intro .film-headline span,#film-intro .film-headline em{display:block!important;font-style:normal!important;max-width:100%!important}
+#film-intro .film-headline em{color:#5744e8!important}
+#film-intro .film-headline .film-outline{-webkit-text-stroke:1.5px #191817!important;color:transparent!important}
+#film-intro .film-scene p{max-width:470px!important;margin:clamp(8px,1.4vh,16px) 0 0!important;color:#302a28!important;font-size:clamp(14px,1.4vw,18px)!important;line-height:1.55!important}
+#film-intro .film-link{margin:8px 0 0!important;border:1px solid #19181780!important;color:#191817!important;background:#fff7eb55!important}
+#film-intro .film-link b{color:#5744e8!important}
+#film-intro .film-continue{margin:12px 0 0!important;background:#dfff57!important;color:#191817!important}
+#film-intro .film-orb-a{width:clamp(150px,24vw,340px)!important;right:3%!important;top:26%!important;opacity:.72!important;z-index:0!important;pointer-events:none!important}
+#film-intro .film-orb-b{right:22%!important;bottom:10%!important;border-color:#19181755!important;box-shadow:0 0 0 24px #19181709!important}
+#film-intro .film-grain{opacity:.045!important;pointer-events:none!important}
+#film-intro .film-progress{background:#19181735!important}#film-intro .film-progress i{background:#191817!important}
+#film-intro.playing .film-progress i{animation:filmProgress 15.6s linear forwards!important}
+#film-intro .film-scene h1,#film-intro .film-scene h2,#film-intro .film-scene p,#film-intro .film-scene .film-link,#film-intro .film-scene .film-continue{animation:none!important;filter:none!important}
+@media(max-width:760px){#film-intro{min-height:100svh!important;max-height:100svh!important;padding:18px 20px 20px!important}#film-intro .film-top{font-size:8px!important}#film-intro .film-logo{font-size:25px!important}#film-intro .film-scenes{max-width:100%!important}#film-intro .film-headline{font-size:clamp(43px,11.2vw,76px)!important;line-height:.92!important;letter-spacing:-.075em!important}#film-intro .film-scene p{font-size:14px!important;max-width:88%!important}#film-intro .film-orb-a{width:175px!important;right:-14%!important;top:30%!important;opacity:.35!important}#film-intro .film-orb-b{right:5%!important;bottom:8%!important}#film-intro .film-bottom{font-size:8px!important}}
+@media(max-height:700px){#film-intro .film-headline{font-size:clamp(42px,8vw,88px)!important}#film-intro .film-scene{gap:10px!important}#film-intro .film-kicker{margin-bottom:2px!important}}
+@media(prefers-reduced-motion:reduce){#film-intro .film-scene,#film-intro .film-scene.is-active{transition:none!important;transform:none!important}}
 </style>
 </head>
 <body>
@@ -779,10 +805,10 @@ body{background:var(--paper);color:var(--ink)}
 <section class="film-intro" id="film-intro" aria-label="DiSco introduction">
   <div class="film-grain"></div><div class="film-top"><a class="film-logo" href="#film-intro">DiSco</a><span>INDEPENDENT DIGITAL STUDIO · INDIA</span><span class="film-count">A BETTER WAY TO BE SEEN</span></div>
   <div class="film-scenes">
-    <article class="film-scene scene-one is-active"><span class="film-kicker">YOUR BUSINESS HAS A STORY</span><h1 class="film-type" data-text="Every business has something worth sharing.">Every business has something worth sharing.</h1><p>But explaining it all, every single time, isn't easy.</p></article>
-    <article class="film-scene scene-two"><span class="film-kicker">THE OLD WAY IS HARD WORK</span><h2>Cards get lost.<br>Words get repeated.<br><i>Opportunities move on.</i></h2><p>One simple introduction shouldn't take so much effort.</p></article>
-    <article class="film-scene scene-three"><span class="film-kicker">MEET YOUR NEW INTRODUCTION</span><h2>A single link.<br><em>A bigger impression.</em></h2><p>One place to show what you do, tell your story and help people find you.</p><div class="film-link"><span>yourbusiness.com</span><b>↗</b></div></article>
-    <article class="film-scene scene-four"><span class="film-kicker">MAKE YOUR BUSINESS EASY TO REMEMBER</span><h2>One link can elevate your business identity in this modern world.</h2><p>Make every introduction count. Make your business easier to discover.</p><a class="film-continue" href="#services">DISCOVER WHAT WE DO <b>↓</b></a></article>
+    <article class="film-scene scene-one is-active"><span class="film-kicker">YOUR BUSINESS HAS A STORY</span><h1 class="film-headline"><span>Every business</span><span class="film-outline">has something</span><em>worth sharing.</em></h1><p>But explaining it all, every single time, isn’t easy.</p></article>
+    <article class="film-scene scene-two"><span class="film-kicker">THE OLD WAY IS HARD WORK</span><h2 class="film-headline"><span>Cards get lost.</span><span>Words get repeated.</span><em>Opportunities move on.</em></h2><p>One simple introduction shouldn’t take so much effort.</p></article>
+    <article class="film-scene scene-three"><span class="film-kicker">MEET YOUR NEW INTRODUCTION</span><h2 class="film-headline"><span>A single link.</span><em>A bigger impression.</em></h2><p>One place to show what you do, tell your story and help people find you.</p><div class="film-link"><span>yourbusiness.com</span><b>↗</b></div></article>
+    <article class="film-scene scene-four"><span class="film-kicker">MAKE YOUR BUSINESS EASY TO REMEMBER</span><h2 class="film-headline"><span>One link.</span><span class="film-outline">A bigger</span><em>business identity.</em></h2><p>Make every introduction count. Make your business easier to discover.</p><a class="film-continue" href="#services">DISCOVER WHAT WE DO <b>↓</b></a></article>
   </div>
   <div class="film-bottom"><span>SCROLL TO EXPLORE</span><span class="film-progress"><i></i></span><span>01 — 04</span></div>
   <div class="film-orb film-orb-a"></div><div class="film-orb film-orb-b"></div>
@@ -916,43 +942,33 @@ if('IntersectionObserver' in window&&!window.matchMedia('(prefers-reduced-motion
  else play();
 })();
 
-/* Cinematic story: reveal complete copy smoothly, without per-character DOM updates. */
+/* Single-screen cinematic intro: stable layout, aligned type, no live text mutation. */
 (function(){
  const intro=document.getElementById('film-intro');
  const destination=document.getElementById('services');
  if(!intro||!destination)return;
  const scenes=[...intro.querySelectorAll('.film-scene')];
  const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
- const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
- const showScene=index=>{
-   scenes.forEach((scene,i)=>{
-     scene.classList.toggle('is-shown',i<index);
-     scene.classList.toggle('is-active',i===index);
-   });
- };
  let cancelled=false;
- const continueLink=intro.querySelector('.film-continue');
+ const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+ const show=index=>scenes.forEach((scene,i)=>{
+   scene.classList.toggle('is-active',i===index);
+   scene.classList.remove('is-shown');
+ });
  const jump=event=>{
    if(event)event.preventDefault();
    cancelled=true;
    destination.scrollIntoView({behavior:reduced?'auto':'smooth',block:'start'});
  };
- continueLink?.addEventListener('click',jump);
- if(reduced){
-   scenes.forEach(scene=>scene.classList.add('is-active','is-shown'));
-   return;
- }
+ intro.querySelector('.film-continue')?.addEventListener('click',jump);
+ if(reduced){show(0);return;}
  const play=async()=>{
    intro.classList.add('playing');
    for(let i=0;i<scenes.length;i++){
      if(cancelled)return;
-     showScene(i);
-     await wait(1050);
-     await wait(i===scenes.length-1?2200:1650);
+     show(i);
+     await wait(3900);
    }
-   if(cancelled)return;
-   intro.classList.add('film-complete');
-   await wait(450);
    if(!cancelled)destination.scrollIntoView({behavior:'smooth',block:'start'});
  };
  play();
