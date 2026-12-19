@@ -1429,6 +1429,54 @@ body{background:var(--paper);color:var(--ink)}
  .service-index,.service-object{display:none!important}
 }
 
+
+/* Final polish: reliable service-card visibility, matte section fills, compact desktop contact */
+.services-grid .service-card{
+ opacity:1!important;
+ transform:translateY(0) rotateX(0) rotateZ(0)!important;
+}
+.services-grid .service-card:hover{
+ transform:translateY(-7px) rotateX(0) rotateZ(.4deg) scale(1.008)!important;
+}
+.services-grid .service-card.is-picked{
+ transform:translateY(-6px) scale(1.025) rotate(0deg)!important;
+}
+.work{
+ background:#9b7af4!important;
+ background-image:none!important;
+}
+.work:before{display:none!important;content:none!important}
+.contact{
+ background:#21132f!important;
+ background-image:none!important;
+}
+.contact:before{display:none!important;content:none!important}
+@media(min-width:761px){
+ .contact{padding:76px 0 24px!important}
+ .contact-top{
+  min-height:0!important;
+  display:block!important;
+ }
+ .contact-top>.reveal{width:100%!important}
+ .contact h2{
+  font-size:clamp(48px,6.3vw,92px)!important;
+  line-height:.95!important;
+  letter-spacing:-.095em!important;
+  margin:18px 0 22px!important;
+  white-space:nowrap!important;
+ }
+ .contact h2 br{display:none!important}
+ .contact h2 span{
+  display:inline!important;
+  padding-left:0!important;
+  -webkit-text-stroke:0!important;
+ }
+ .contact-copy{max-width:560px!important;margin:0 0 22px!important}
+ .contact-links{gap:12px!important}
+ .contact-link{padding:13px 18px!important}
+ .footer{margin-top:54px!important}
+}
+
 </style>
 </head>
 <body>
