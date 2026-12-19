@@ -832,3 +832,57 @@ body{background:var(--paper);color:var(--ink)}
 </script>
 </body>
 </html>
+
+
+/* Mobile What We Do: horizontal swipe deck instead of a long vertical stack */
+@media(max-width:760px){
+ .services-grid{
+  display:flex;
+  gap:13px;
+  overflow-x:auto;
+  overflow-y:visible;
+  padding:8px 19px 24px 2px;
+  margin-right:-19px;
+  scroll-snap-type:x mandatory;
+  scroll-padding-left:2px;
+  -webkit-overflow-scrolling:touch;
+  scrollbar-width:none;
+  perspective:none;
+ }
+ .services-grid::-webkit-scrollbar{display:none}
+ .service-card,.service-card:nth-child(1){
+  flex:0 0 min(84%,340px);
+  width:min(84%,340px);
+  min-height:326px;
+  grid-column:auto;
+  padding:24px 22px;
+  scroll-snap-align:start;
+  scroll-snap-stop:always;
+  transform:translateY(0) rotateX(0) rotateZ(0);
+  opacity:1;
+ }
+ .service-card:nth-child(1){min-height:326px}
+ .service-card-content{max-width:78%}
+ .service-card h3{font-size:clamp(34px,8.8vw,44px);line-height:.98}
+ .service-card p{font-size:12px;line-height:1.55;max-width:245px}
+ .service-card-top{font-size:8px}
+ .service-object{width:112px;height:112px;right:0;top:31%;opacity:.72}
+ .service-card:nth-child(1) .service-object{width:125px;height:125px;right:0;top:29%}
+ .service-card:after{inset:8px}
+ .services-grid:after{
+  content:"SWIPE TO EXPLORE  →";
+  flex:0 0 100%;
+  width:100%;
+  order:99;
+  color:#fff8ef99;
+  font:9px var(--mono);
+  letter-spacing:.16em;
+  padding:1px 0 0 2px;
+ }
+}
+@media(max-width:390px){
+ .service-card,.service-card:nth-child(1){flex-basis:88%;width:88%;min-height:340px}
+ .service-card:nth-child(1){min-height:340px}
+ .service-card-content{max-width:82%}
+ .service-object{opacity:.58}
+}
