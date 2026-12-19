@@ -1316,6 +1316,62 @@ body{background:var(--paper);color:var(--ink)}
 }
 @media(prefers-reduced-motion:reduce){.project,.project.project-entered{opacity:1!important;animation:none!important;transform:none!important}}
 
+
+/* Slimmer project strips, using the Brand & Graphic Design tile violet */
+.work{background:#9b7af4!important;color:#21172d!important}
+.work-head h2{color:#21172d!important}
+.work-head h2 span,.work-head h2 .work-type-accent{color:#fff8ef!important;text-shadow:none!important}
+.work-head p{color:#30234a!important}
+.project-list{max-width:700px!important;gap:13px!important;margin-top:20px!important}
+.project{
+ height:142px!important;min-height:142px!important;padding:15px 22px!important;
+ border:1.5px solid #d9ff62!important;border-radius:3px 18px 3px 18px!important;
+ background:#f8f5ed!important;
+ box-shadow:0 0 0 1px #d9ff6240,0 5px 0 #21172d!important;
+}
+.project:nth-child(1),.project:nth-child(2),.project:nth-child(3){background:#f8f5ed!important}
+.project:before{width:5px!important;background:#d9ff62!important}
+.project:nth-child(2):before,.project:nth-child(3):before{background:#d9ff62!important}
+.project-top{min-width:70px!important}
+.project-top b{font-size:21px!important}
+.project-main strong{font-size:clamp(27px,4.4vw,43px)!important}
+.project-bottom{min-width:115px!important}
+.project.project-entered{
+ animation:projectLimePop .78s cubic-bezier(.18,.82,.2,1) both!important;
+}
+@keyframes projectLimePop{
+ 0%{opacity:0;transform:translate3d(0,34px,-35px) scale(.965);border-color:#d9ff6200;box-shadow:0 0 0 0 #d9ff6200,0 0 0 #21172d}
+ 55%{opacity:1;transform:translate3d(0,-5px,16px) scale(1.012);border-color:#d9ff62;box-shadow:0 0 0 2px #d9ff6270,0 0 22px #d9ff6288,0 6px 0 #21172d}
+ 100%{opacity:1;transform:translate3d(0,0,0) scale(1);border-color:#d9ff62;box-shadow:0 0 0 1px #d9ff6250,0 5px 0 #21172d}
+}
+.project:hover,.project.reveal.is-visible:hover{
+ padding:15px 22px!important;background:#d9ff62!important;
+ box-shadow:0 0 0 2px #d9ff62,0 0 20px #d9ff6288,0 7px 0 #21172d!important;
+ transform:translateY(-4px)!important;
+}
+@media(max-width:760px){
+ .work{padding-top:40px!important;padding-bottom:48px!important}
+ .project-list{gap:11px!important;margin-top:16px!important;padding:0 2px 8px!important}
+ .project{height:112px!important;min-height:112px!important;padding:11px 12px 11px 15px!important;gap:8px!important;border-width:1.3px!important;border-radius:3px 14px 3px 14px!important}
+ .project:before{width:4px!important}
+ .project-top{min-width:38px!important;font-size:5.7px!important;gap:4px!important}
+ .project-top b{font-size:16px!important}
+ .project-main{gap:5px!important}
+ .project-main strong{font-size:clamp(20px,6.5vw,29px)!important}
+ .project-main small{font-size:5.5px!important}
+ .project-bottom{min-width:58px!important;max-width:66px!important;font-size:5px!important;gap:2px!important}
+ .project-bottom b{font-size:17px!important}
+ .project:hover,.project.reveal.is-visible:hover{padding:11px 12px 11px 15px!important}
+ .project-note{font-size:6px!important}
+}
+@media(max-width:370px){
+ .project{height:105px!important;min-height:105px!important;padding-inline:10px!important;gap:5px!important}
+ .project-top{min-width:33px!important}
+ .project-bottom{min-width:52px!important;max-width:56px!important;font-size:4.6px!important}
+ .project-main strong{font-size:18px!important}
+}
+@media(prefers-reduced-motion:reduce){.project.project-entered{animation:none!important;opacity:1!important;box-shadow:0 0 0 1px #d9ff6250,0 5px 0 #21172d!important}}
+
 </style>
 </head>
 <body>
