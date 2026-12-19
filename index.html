@@ -579,6 +579,40 @@ body{background:var(--paper);color:var(--ink)}
 .film-bottom>span:after{content:none!important;display:none!important}
 @media(max-width:700px){.art-knot,.art-fold,.art-portal{transform:scale(.78)}}
 
+
+/* Desktop intro: tighter vertical framing and tangible editorial props */
+@media(min-width:701px){
+ .film-intro{min-height:100svh;padding:26px 0 8px;justify-content:center}
+ .film-topline{margin-bottom:12px}
+ .film-stage{height:clamp(430px,68vh,620px)}
+ .film-bottom{margin-top:10px}
+}
+.prop-stack{position:relative;width:250px;height:230px;transform:rotate(-13deg);filter:drop-shadow(16px 24px 16px #28172b35);animation:propHover 5s ease-in-out infinite}
+.prop-stack i{position:absolute;left:14%;top:15%;width:78%;height:54%;border-radius:9px;background:linear-gradient(135deg,#fff9e9,#f2d9c6);border:1px solid #8c6c62;box-shadow:0 7px 0 #d5b9a5,0 14px 0 #f7e9d7,0 21px 0 #b78c7d}
+.prop-stack i:nth-child(2){transform:translate(-14px,18px) rotate(-8deg);background:linear-gradient(135deg,#fff,#e8d7cb)}
+.prop-stack i:nth-child(3){transform:translate(12px,35px) rotate(7deg);background:linear-gradient(135deg,#f9d4c2,#fff1df)}
+.prop-stack b{position:absolute;z-index:2;left:24%;top:36%;font:800 12px var(--mono);letter-spacing:.1em;color:#402b35;transform:rotate(-5deg)}
+.prop-book{position:relative;width:220px;height:245px;transform:rotate(8deg) perspective(700px) rotateY(-18deg);border-radius:7px 18px 18px 7px;background:linear-gradient(110deg,#3a215b 0 8%,#f5b6a1 8% 100%);box-shadow:18px 24px 28px #31172b40;animation:propHover 6s ease-in-out infinite}
+.prop-book:before{content:"";position:absolute;inset:0 0 0 10px;border-radius:4px 15px 15px 4px;background:linear-gradient(145deg,#fff1dc,#f5c4a8 65%,#e98c79);box-shadow:inset 6px 0 9px #6d3d4933}
+.prop-book i{position:absolute;z-index:2;left:34px;right:25px;height:2px;background:#9b5d59;top:40px;transform:rotate(-8deg)}
+.prop-book i:nth-child(2){top:52px;width:55%}
+.prop-book b{position:absolute;z-index:2;left:34px;top:86px;font:800 22px/.98 var(--display);letter-spacing:-.06em;color:#49264d}
+.prop-phone{width:190px;height:330px;padding:9px;border-radius:30px;background:linear-gradient(135deg,#292235,#71647c 48%,#171321);box-shadow:18px 26px 36px #21152e55;transform:rotate(8deg);animation:propHover 5.5s ease-in-out infinite}
+.phone-camera{position:absolute;z-index:3;top:15px;left:calc(50% - 23px);width:46px;height:10px;border-radius:10px;background:#211c2b}
+.phone-screen{height:100%;border-radius:22px;background:linear-gradient(155deg,#fff2d9,#f6b49d 55%,#ef715e);padding:66px 16px 20px;display:flex;flex-direction:column;justify-content:center;gap:15px;color:#33233d}
+.phone-screen small{font:9px var(--mono);letter-spacing:.13em}
+.phone-screen strong{font:800 29px/.95 var(--display);letter-spacing:-.07em}
+.phone-screen span{align-self:flex-start;border-radius:30px;padding:8px 13px;background:#352341;color:white;font:10px var(--mono)}
+.prop-window{width:290px;height:205px;padding:35px 22px 18px;border:9px solid #29233a;border-radius:13px;background:linear-gradient(135deg,#fff2d9,#f7b7a1);box-shadow:16px 24px 30px #21152e44;transform:rotate(-7deg) perspective(700px) rotateY(10deg);position:relative;animation:propHover 5.8s ease-in-out infinite}
+.prop-window i{position:absolute;top:12px;left:13px;width:7px;height:7px;border-radius:50%;background:#ff6a5e}
+.prop-window i:nth-child(2){left:26px;background:#e6b84c}.prop-window i:nth-child(3){left:39px;background:#86ad62}
+.prop-window b{font:800 32px/.9 var(--display);letter-spacing:-.07em;color:#35213e}
+.prop-window span,.prop-caption{font:9px var(--mono);letter-spacing:.12em}
+.prop-window span{display:block;margin-top:16px;color:#9b3c46}
+.prop-caption{position:absolute;right:3%;bottom:8%;opacity:.72;transform:rotate(-5deg)}
+@keyframes propHover{0%,100%{translate:0 0}50%{translate:0 -12px}}
+@media(max-width:700px){.prop-stack{scale:.78}.prop-book{scale:.78}.prop-phone{scale:.78}.prop-window{scale:.78}}
+
 </style>
 </head>
 <body>
@@ -594,29 +628,29 @@ body{background:var(--paper);color:var(--ink)}
 <section class="film-intro" id="film-intro" aria-label="DiSco introduction">
  <div class="film-topline"><span class="eyebrow"><i class="live-dot"></i> A LITTLE INTRODUCTION</span><span class="film-top-note">DiSco / IDEAS IN MOTION</span></div>
  <div class="film-stage" id="film-stage">
-  <article class="film-scene scene-one is-active" aria-label="Every business has something worth sharing">
-   <span class="film-kicker">YOUR BUSINESS HAS A STORY</span>
-   <div class="film-copy"><h1 class="film-headline"><span>Every business</span><span class="film-outline">has a story</span><em>worth discovering.</em></h1></div>
-   <p class="film-support">Your work deserves to be seen, understood and remembered.</p>
-   <div class="card-art" aria-hidden="true"><div class="art-orbit"></div><div class="art-knot"><i></i><i></i><i></i><b></b></div><span class="art-spark a">✳</span><span class="art-spark b">✦</span></div>
-  </article>
   <article class="film-scene scene-two" aria-label="The old way is hard work">
    <span class="film-kicker">THE OLD WAY IS HARD WORK</span>
    <div class="film-copy"><h2 class="film-headline"><span>Cards get lost.</span><span>Words get repeated.</span><em>Opportunities move on.</em></h2></div>
    <p class="film-support">One simple introduction shouldn’t take so much effort.</p>
-   <div class="card-art" aria-hidden="true"><div class="art-orbit"></div><div class="art-fold"><i></i><i></i><i></i><b></b></div><span class="art-spark a">✳</span><span class="art-spark b">↗</span></div>
+   <div class="card-art" aria-hidden="true"><div class="prop-stack"><i></i><i></i><i></i><b>NOT JUST A CARD</b></div><span class="prop-caption">LOST IN THE CROWD?</span></div>
+  </article>
+  <article class="film-scene scene-one is-active" aria-label="Every business has something worth sharing">
+   <span class="film-kicker">YOUR BUSINESS HAS A STORY</span>
+   <div class="film-copy"><h1 class="film-headline"><span>Every business</span><span class="film-outline">has a story</span><em>worth discovering.</em></h1></div>
+   <p class="film-support">Your work deserves to be seen, understood and remembered.</p>
+   <div class="card-art" aria-hidden="true"><div class="prop-book"><i></i><i></i><b>YOUR STORY<br/>STARTS HERE</b></div><span class="prop-caption">MADE TO BE REMEMBERED</span></div>
   </article>
   <article class="film-scene scene-three" aria-label="Meet your new introduction">
    <span class="film-kicker">MEET YOUR NEW INTRODUCTION</span>
    <div class="film-copy"><h2 class="film-headline"><span>A single link.</span><em>A bigger impression.</em></h2></div>
    <div class="film-support"><p>One place to show what you do, tell your story and help people find you.</p><div class="film-link"><span>yourbusiness.com</span><b>↗</b></div></div>
-   <div class="card-art" aria-hidden="true"><div class="art-orbit"></div><div class="art-portal"><i></i><i></i><i></i><b></b></div><span class="art-spark a">✳</span><span class="art-spark b">✦</span></div>
+   <div class="card-art" aria-hidden="true"><div class="prop-phone"><div class="phone-camera"></div><div class="phone-screen"><small>YOUR BUSINESS</small><strong>One link.<br/>Everything.</strong><span>Explore ↗</span></div></div><span class="prop-caption">YOUR WORLD, ONE LINK</span></div>
   </article>
   <article class="film-scene scene-four" aria-label="One link, a bigger opportunity">
    <span class="film-kicker">MAKE YOUR BUSINESS EASY TO REMEMBER</span>
    <div class="film-copy"><h2 class="film-headline"><span>One link.</span><span class="film-outline">A bigger</span><em>opportunity.</em></h2></div>
    <div class="film-support"><p>Give people a reason to remember you—and a clear next step to connect, explore and choose your business.</p><a class="film-continue" href="#services">DISCOVER WHAT WE DO <b>↓</b></a></div>
-   <div class="card-art" aria-hidden="true"><div class="art-orbit"></div><div class="art-cube"><i></i><i></i><i></i></div><span class="art-spark a">✳</span><span class="art-spark b">↗</span></div>
+   <div class="card-art" aria-hidden="true"><div class="prop-window"><i></i><i></i><i></i><b>HELLO,<br/>OPPORTUNITY.</b><span>DISCOVER MORE ↗</span></div><span class="prop-caption">OPEN THE NEXT DOOR</span></div>
   </article>
  </div>
  <div class="film-bottom">
