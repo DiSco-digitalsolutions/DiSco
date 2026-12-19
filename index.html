@@ -613,6 +613,14 @@ body{background:var(--paper);color:var(--ink)}
 @keyframes propHover{0%,100%{translate:0 0}50%{translate:0 -12px}}
 @media(max-width:700px){.prop-stack{scale:.78}.prop-book{scale:.78}.prop-phone{scale:.78}.prop-window{scale:.78}}
 
+
+/* Desktop: bring the intro deck up and remove the unused vertical canvas */
+@media(min-width:761px){
+ .film-intro{min-height:0;height:auto;padding:86px 0 22px;justify-content:flex-start}
+ .film-topline{margin-bottom:9px}
+ .film-stage{height:clamp(390px,56vh,510px)}
+ .film-bottom{margin-top:9px}
+}
 </style>
 </head>
 <body>
@@ -648,7 +656,7 @@ body{background:var(--paper);color:var(--ink)}
   </article>
   <article class="film-scene scene-four" aria-label="One link, a bigger opportunity">
    <span class="film-kicker">MAKE YOUR BUSINESS EASY TO REMEMBER</span>
-   <div class="film-copy"><h2 class="film-headline"><span>One link.</span><span class="film-outline">A bigger</span><em>opportunity.</em></h2></div>
+   <div class="film-copy"><h2 class="film-headline"><span>One link.</span><em>A story worth remembering.</em></h2></div>
    <div class="film-support"><p>Give people a reason to remember you—and a clear next step to connect, explore and choose your business.</p><a class="film-continue" href="#services">DISCOVER WHAT WE DO <b>↓</b></a></div>
    <div class="card-art" aria-hidden="true"><div class="prop-window"><i></i><i></i><i></i><b>HELLO,<br/>OPPORTUNITY.</b><span>DISCOVER MORE ↗</span></div><span class="prop-caption">OPEN THE NEXT DOOR</span></div>
   </article>
