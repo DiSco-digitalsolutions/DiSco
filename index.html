@@ -1433,7 +1433,9 @@ body{background:var(--paper);color:var(--ink)}
 /* Final polish: reliable service-card visibility, matte section fills, compact desktop contact */
 .services-grid .service-card{
  opacity:1!important;
+ visibility:visible!important;
  transform:translateY(0) rotateX(0) rotateZ(0)!important;
+ animation:none!important;
 }
 .services-grid .service-card:hover{
  transform:translateY(-7px) rotateX(0) rotateZ(.4deg) scale(1.008)!important;
@@ -1799,17 +1801,11 @@ html body .contact::after{
  }
  const serviceSection=document.querySelector('.services');
  if(serviceSection){
-  const serviceObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{
-   if(entry.isIntersecting){
-    entry.target.classList.add('is-visible');
-    entry.target.querySelectorAll('.service-card').forEach((card,i)=>{
-     card.style.transitionDelay=(i*85)+'ms';
-     requestAnimationFrame(()=>card.classList.add('in-view'));
-    });
-    serviceObserver.unobserve(entry.target);
-   }
-  }),{threshold:.08});
-  serviceObserver.observe(serviceSection);
+  serviceSection.classList.add('is-visible');
+  serviceSection.querySelectorAll('.service-card').forEach(card=>{
+   card.style.transitionDelay='0ms';
+   card.classList.add('in-view');
+  });
  }
  // The four fully-written intro cards move as a 3D deck; wheel/touch can take control.
  const intro=document.getElementById('film-intro'),cards=[...document.querySelectorAll('.film-scene')],count=document.getElementById('deck-current'),bars=[...document.querySelectorAll('#deck-progress i')];
