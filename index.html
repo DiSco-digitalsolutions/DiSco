@@ -962,6 +962,52 @@ header.topbar{position:relative!important;z-index:20!important}
  #film-intro .film-scene::before,#film-intro .film-scene::after{animation:none!important}
 }
 
+
+/* Actual final film-deck correction: complete copy, compact cards, visible 3D stack. */
+#film-intro .film-scenes{overflow:visible!important;isolation:isolate!important;padding:3vh 0 5vh!important}
+#film-intro .film-scene{
+ position:sticky!important;top:7svh!important;inset:auto!important;
+ height:62svh!important;min-height:390px!important;max-height:570px!important;
+ margin:0 auto 20vh!important;overflow:hidden!important;
+ opacity:1!important;visibility:visible!important;pointer-events:auto!important;
+ transition:box-shadow .45s ease,filter .45s ease!important;
+}
+#film-intro .film-scene .film-kicker,
+#film-intro .film-scene .film-headline,
+#film-intro .film-scene .film-headline span,
+#film-intro .film-scene .film-headline em,
+#film-intro .film-scene p,
+#film-intro .film-scene .film-link,
+#film-intro .film-scene .film-continue{
+ opacity:1!important;visibility:visible!important;clip-path:none!important;
+ animation:none!important;transition:none!important;transform:none!important;
+}
+#film-intro .film-scenes::before,#film-intro .film-scenes::after{
+ position:sticky!important;display:block!important;height:10px!important;
+ pointer-events:none!important;z-index:8!important;
+ transform:translateY(calc(var(--stack-progress,0)*-24px)) scaleX(calc(1 - var(--stack-progress,0)*.08))!important;
+ transform-origin:center top!important;transition:transform .12s linear!important;
+}
+#film-intro .film-scenes::before{top:3.8svh!important;margin:0 auto -2px!important;width:96%!important}
+#film-intro .film-scenes::after{top:4.1svh!important;margin:0 auto -10px!important;width:92%!important}
+@media(max-width:760px){
+ #film-intro{padding:14px 12px 7vh!important}
+ #film-intro .film-scenes{padding-top:2vh!important}
+ #film-intro .film-scene{
+  top:5svh!important;height:57svh!important;min-height:360px!important;
+  max-height:470px!important;margin-bottom:17vh!important;
+  padding:22px 18px!important;border-radius:20px!important;
+ }
+ #film-intro .film-headline{font-size:clamp(32px,8.4vw,55px)!important;line-height:.96!important}
+ #film-intro .film-scene p{font-size:13px!important;max-width:94%!important}
+ #film-intro .film-scenes::before{top:2.8svh!important}
+ #film-intro .film-scenes::after{top:3.1svh!important}
+}
+@media(prefers-reduced-motion:reduce){
+ #film-intro .film-scene{transform:none!important;filter:none!important}
+ #film-intro .film-scenes::before,#film-intro .film-scenes::after{transform:none!important}
+}
+
 </style>
 </head>
 <body>
@@ -973,7 +1019,7 @@ header.topbar{position:relative!important;z-index:20!important}
     <article class="film-scene scene-one is-active"><span class="film-kicker">YOUR BUSINESS HAS A STORY</span><h1 class="film-headline"><span>Every business</span><span class="film-outline">has something</span><em>worth sharing.</em></h1><p>But explaining it all, every single time, isn’t easy.</p></article>
     <article class="film-scene scene-two"><span class="film-kicker">THE OLD WAY IS HARD WORK</span><h2 class="film-headline"><span>Cards get lost.</span><span>Words get repeated.</span><em>Opportunities move on.</em></h2><p>One simple introduction shouldn’t take so much effort.</p></article>
     <article class="film-scene scene-three"><span class="film-kicker">MEET YOUR NEW INTRODUCTION</span><h2 class="film-headline"><span>A single link.</span><em>A bigger impression.</em></h2><p>One place to show what you do, tell your story and help people find you.</p><div class="film-link"><span>yourbusiness.com</span><b>↗</b></div></article>
-    <article class="film-scene scene-four"><span class="film-kicker">MAKE YOUR BUSINESS EASY TO REMEMBER</span><h2 class="film-headline"><span>One link.</span><span class="film-outline">A bigger</span><em>business identity.</em></h2><p>Make every introduction count. Make your business easier to discover.</p><a class="film-continue" href="#services">DISCOVER WHAT WE DO <b>↓</b></a></article>
+    <article class="film-scene scene-four"><span class="film-kicker">MAKE YOUR BUSINESS EASY TO REMEMBER</span><h2 class="film-headline"><span>One link.</span><span class="film-outline">A bigger</span><em>opportunity.</em></h2><p>Make every introduction count. Make your business easier to discover.</p><a class="film-continue" href="#services">DISCOVER WHAT WE DO <b>↓</b></a></article>
   </div>
   <div class="film-bottom"><span>SCROLL TO EXPLORE</span><span class="film-progress"><i></i></span><span>01 — 04</span></div>
   <div class="film-orb film-orb-a"></div><div class="film-orb film-orb-b"></div>
@@ -1114,14 +1160,17 @@ if('IntersectionObserver' in window&&!window.matchMedia('(prefers-reduced-motion
  const cards=[...intro.querySelectorAll('.film-scene')];
  const update=()=>{
    const vh=window.innerHeight||800;
+   let stackProgress=0;
    cards.forEach((card,i)=>{
      const rect=card.getBoundingClientRect();
      const progress=Math.max(0,Math.min(1,(110-rect.top)/(vh*.62)));
+     if(i===0)stackProgress=progress;
      card.style.setProperty('--deck-progress',progress.toFixed(3));
-     card.style.transform='perspective(1400px) translate3d(0,'+(-progress*13)+'px,'+(-progress*105)+'px) rotateX('+(progress*3.2)+'deg) scale('+(1-progress*.045)+')';
-     card.style.filter='brightness('+(1-progress*.12)+')';
+     card.style.transform='perspective(1400px) translate3d(0,'+(-progress*18)+'px,'+(-progress*125)+'px) rotateX('+(progress*4)+'deg) scale('+(1-progress*.055)+')';
+     card.style.filter='brightness('+(1-progress*.14)+')';
      card.style.zIndex=String(i+1);
    });
+   intro.querySelector('.film-scenes').style.setProperty('--stack-progress',stackProgress.toFixed(3));
  };
  let ticking=false;
  window.addEventListener('scroll',()=>{if(!ticking){requestAnimationFrame(()=>{update();ticking=false});ticking=true}},{passive:true});
