@@ -741,11 +741,17 @@ body{background:var(--paper);color:var(--ink)}
  .service-card-top{letter-spacing:.03em}
 }
 
-/* Tighten the transition around the moving marquee; keep only a light breath. */
-.ticker{margin:10px 0 12px;padding:21px 0}
-@media(max-width:760px){.ticker{margin:8px 0 10px;padding:16px 0}}
+/* Compact the full transition: remove excess section padding around the marquee. */
+.services{padding-bottom:28px!important}
+.ticker{margin:6px 0;padding:18px 0}
+.work{padding-top:64px!important}
 /* Selected Projects: warm DiSco coral, matching the site's marquee and approach palette. */
-.work{background:#ff603e;padding:112px 0 120px}
+.work{background:#ff603e;padding-bottom:120px}
+@media(max-width:760px){
+ .services{padding-bottom:22px!important}
+ .ticker{margin:4px 0;padding:15px 0}
+ .work{padding-top:54px!important}
+}
 .work:before{color:#21172d0b}
 .work-head h2 span{color:#fff8ef;text-shadow:0 2px 18px #21172d24}
 .work-head p{color:#382238}
