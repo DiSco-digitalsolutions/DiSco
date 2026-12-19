@@ -1532,6 +1532,22 @@ html body .contact::after{
  .work-title .work-type-accent.created-bounce-in{animation:none!important}
 }
 
+
+/* Both heading lines type normally; underline draws beneath the complete second line */
+.work-title .work-type-accent{opacity:1!important;transform:none!important;position:relative!important}
+.work-title .work-type-accent.created-bounce-in{animation:none!important}
+.work-title .work-type-accent:after{
+ content:"";position:absolute;left:0;right:0;bottom:-.075em;height:.055em;
+ background:currentColor;transform:scaleX(0);transform-origin:left center;
+}
+.work-title .work-type-accent.underline-ready:after{
+ animation:projectTitleUnderline .72s cubic-bezier(.22,.8,.25,1) forwards;
+}
+@keyframes projectTitleUnderline{to{transform:scaleX(1)}}
+@media(prefers-reduced-motion:reduce){
+ .work-title .work-type-accent:after{transform:scaleX(1)!important;animation:none!important}
+}
+
 </style>
 </head>
 <body>
@@ -1700,30 +1716,32 @@ html body .contact::after{
    if(workRevealPlayed)return;
    workRevealPlayed=true;
    if(reduced){workSection.classList.add('work-reveal-complete','work-cards-dealt');return;}
-   workLines.forEach(line=>{line.textContent='';line.classList.remove('created-bounce-in')});
+   workLines.forEach(line=>{line.textContent='';line.classList.remove('created-bounce-in','underline-ready')});
    const firstLine=workLines[0],createdLine=workLines[1];
-   const firstText=firstLine.dataset.text||'Here’s what we have';
-   const createdText=createdLine.dataset.text||'created.';
-   let charIndex=0;
-   const typeFirstLine=()=>{
-    if(charIndex<firstText.length){
-     firstLine.textContent+=firstText.charAt(charIndex++);
-     setTimeout(typeFirstLine,48);
+   const strings=workLines.map((line,index)=>line.dataset.text||(index===0?'Here’s what we have':'created.'));
+   let lineIndex=0,charIndex=0;
+   const typeNextLine=()=>{
+    const line=workLines[lineIndex],value=strings[lineIndex];
+    if(charIndex<value.length){
+     line.textContent+=value.charAt(charIndex++);
+     setTimeout(typeNextLine,48);
      return;
     }
+    if(lineIndex===0){
+     lineIndex=1;charIndex=0;
+     setTimeout(typeNextLine,220);
+     return;
+    }
+    createdLine.classList.add('underline-ready');
     setTimeout(()=>{
-     createdLine.textContent=createdText;
-     requestAnimationFrame(()=>createdLine.classList.add('created-bounce-in'));
+     workSection.classList.add('work-highlight-pop','work-reveal-complete');
      setTimeout(()=>{
-      workSection.classList.add('work-highlight-pop','work-reveal-complete');
-      setTimeout(()=>{
-       workSection.classList.remove('work-highlight-pop');
-       workSection.classList.add('work-cards-dealt');
-      },850);
-     },760);
-    },260);
+      workSection.classList.remove('work-highlight-pop');
+      workSection.classList.add('work-cards-dealt');
+     },850);
+    },420);
    };
-   typeFirstLine();
+   typeNextLine();
   };
   const workObserver=new IntersectionObserver(entries=>{
    if(entries.some(entry=>entry.isIntersecting)){
