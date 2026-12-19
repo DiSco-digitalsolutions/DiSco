@@ -555,6 +555,30 @@ body{background:var(--paper);color:var(--ink)}
  .film-bottom>span:after{margin-left:5px}
 }
 @media(prefers-reduced-motion:reduce){.film-stage:before,.film-stage:after{transition:none}}
+
+/* Refined intro art direction: sculptural objects, clearer copy and cleaner cues */
+.art-knot{width:220px;height:220px;position:relative;filter:drop-shadow(18px 24px 18px #31172b38);animation:objectFloat 6.2s ease-in-out infinite;transform:rotate(-12deg)}
+.art-knot i{position:absolute;inset:8% 29%;border:18px solid #ffb7d2;border-left-color:#ff477f;border-bottom-color:#a91f65;border-radius:48% 52% 44% 56%;transform:rotate(0deg) skewY(-12deg);box-shadow:inset 8px 7px 12px #fff8,0 12px 20px #45152d30}
+.art-knot i:nth-child(2){transform:rotate(60deg) skewY(-12deg);border-color:#ffda8c #ff8d5d #b93658 #ffe4a8}
+.art-knot i:nth-child(3){transform:rotate(120deg) skewY(-12deg);border-color:#fff0ad #f5a13e #bb4d39 #fff0ad}
+.art-knot b{position:absolute;inset:39%;border-radius:50%;background:radial-gradient(circle at 30% 25%,#fff8d4,#ff9b48 55%,#9d3454);box-shadow:0 8px 18px #421b3a55}
+.art-fold{width:220px;height:220px;position:relative;transform-style:preserve-3d;animation:objectFloat 6.8s ease-in-out infinite,foldTurn 12s ease-in-out infinite;filter:drop-shadow(18px 22px 18px #30301638)}
+.art-fold i{position:absolute;inset:12% 24%;clip-path:polygon(50% 0,100% 34%,78% 100%,20% 84%,0 28%);background:linear-gradient(145deg,#fff8c5,#e8b83e 45%,#8b6327);border:2px solid #59451d;box-shadow:inset 12px 8px 22px #fff8}
+.art-fold i:nth-child(2){transform:rotate(120deg) translateZ(18px);background:linear-gradient(145deg,#fff4a0,#d4a22e 48%,#6c5429)}
+.art-fold i:nth-child(3){transform:rotate(240deg) translateZ(30px);background:linear-gradient(145deg,#fff9d5,#e9c65c 48%,#8c5b2d)}
+.art-fold b{position:absolute;inset:39%;border-radius:50%;background:radial-gradient(circle at 30% 25%,#fff9db,#e6a832 65%,#85512a);box-shadow:0 8px 20px #3b2a164d}
+.art-portal{width:220px;height:220px;position:relative;display:grid;place-items:center;animation:objectFloat 6s ease-in-out infinite;filter:drop-shadow(18px 24px 18px #1d123f55)}
+.art-portal:before{content:"";position:absolute;inset:4%;border:20px solid #ffcf75;border-right-color:#ff6b7e;border-bottom-color:#f6f0ff;border-left-color:#a6f06c;border-radius:46% 54% 48% 52%;transform:rotate(-28deg) skewY(-8deg);box-shadow:inset 0 0 0 8px #3a246f,0 16px 30px #21104455}
+.art-portal:after{content:"";position:absolute;inset:22%;border:12px solid #fff4;border-radius:50%;transform:rotate(35deg) scaleY(.58);background:radial-gradient(ellipse at 35% 25%,#ffdf9b,#ff6b9b 42%,#442a9c 78%);box-shadow:inset 0 0 30px #21104466}
+.art-portal i{position:absolute;width:22px;height:22px;border-radius:50%;background:#e5fa62;box-shadow:0 0 25px #e5fa62aa;z-index:2}
+.art-portal i:nth-child(1){top:4%;right:23%}
+.art-portal i:nth-child(2){bottom:11%;left:8%;width:14px;height:14px;background:#ff9e63}
+.art-portal i:nth-child(3){top:38%;right:0;width:12px;height:12px;background:#fff}
+.art-portal b{position:absolute;inset:34%;border:2px solid #fff9;border-radius:50%;z-index:3}
+@keyframes foldTurn{0%,100%{transform:rotateX(-8deg) rotateY(-12deg) rotateZ(-8deg)}50%{transform:rotateX(10deg) rotateY(18deg) rotateZ(8deg)}}
+.film-bottom>span:after{content:none!important;display:none!important}
+@media(max-width:700px){.art-knot,.art-fold,.art-portal{transform:scale(.78)}}
+
 </style>
 </head>
 <body>
@@ -568,30 +592,30 @@ body{background:var(--paper);color:var(--ink)}
 </header>
 <main id="home">
 <section class="film-intro" id="film-intro" aria-label="DiSco introduction">
- <div class="film-topline"><span class="eyebrow"><i class="live-dot"></i> INDEPENDENT DIGITAL STUDIO · INDIA</span><span class="film-top-note">A LITTLE INTRODUCTION / 2026</span></div>
+ <div class="film-topline"><span class="eyebrow"><i class="live-dot"></i> A LITTLE INTRODUCTION</span><span class="film-top-note">DiSco / IDEAS IN MOTION</span></div>
  <div class="film-stage" id="film-stage">
   <article class="film-scene scene-one is-active" aria-label="Every business has something worth sharing">
    <span class="film-kicker">YOUR BUSINESS HAS A STORY</span>
-   <div class="film-copy"><h1 class="film-headline"><span>Every business</span><span class="film-outline">has something</span><em>worth sharing.</em></h1></div>
-   <p class="film-support">But explaining it all, every single time, isn’t easy.</p>
-   <div class="card-art" aria-hidden="true"><div class="art-orbit"></div><div class="art-flower"><i></i><i></i><i></i><i></i><i></i><b></b></div><span class="art-spark a">✳</span><span class="art-spark b">✦</span></div>
+   <div class="film-copy"><h1 class="film-headline"><span>Every business</span><span class="film-outline">has a story</span><em>worth discovering.</em></h1></div>
+   <p class="film-support">Your work deserves to be seen, understood and remembered.</p>
+   <div class="card-art" aria-hidden="true"><div class="art-orbit"></div><div class="art-knot"><i></i><i></i><i></i><b></b></div><span class="art-spark a">✳</span><span class="art-spark b">✦</span></div>
   </article>
   <article class="film-scene scene-two" aria-label="The old way is hard work">
    <span class="film-kicker">THE OLD WAY IS HARD WORK</span>
    <div class="film-copy"><h2 class="film-headline"><span>Cards get lost.</span><span>Words get repeated.</span><em>Opportunities move on.</em></h2></div>
    <p class="film-support">One simple introduction shouldn’t take so much effort.</p>
-   <div class="card-art" aria-hidden="true"><div class="art-orbit"></div><div class="art-ribbon"><i></i><i></i><i></i></div><span class="art-spark a">✳</span><span class="art-spark b">↗</span></div>
+   <div class="card-art" aria-hidden="true"><div class="art-orbit"></div><div class="art-fold"><i></i><i></i><i></i><b></b></div><span class="art-spark a">✳</span><span class="art-spark b">↗</span></div>
   </article>
   <article class="film-scene scene-three" aria-label="Meet your new introduction">
    <span class="film-kicker">MEET YOUR NEW INTRODUCTION</span>
    <div class="film-copy"><h2 class="film-headline"><span>A single link.</span><em>A bigger impression.</em></h2></div>
    <div class="film-support"><p>One place to show what you do, tell your story and help people find you.</p><div class="film-link"><span>yourbusiness.com</span><b>↗</b></div></div>
-   <div class="card-art" aria-hidden="true"><div class="art-orbit"></div><div class="art-sphere"></div><span class="art-spark a">✳</span><span class="art-spark b">✦</span></div>
+   <div class="card-art" aria-hidden="true"><div class="art-orbit"></div><div class="art-portal"><i></i><i></i><i></i><b></b></div><span class="art-spark a">✳</span><span class="art-spark b">✦</span></div>
   </article>
   <article class="film-scene scene-four" aria-label="One link, a bigger opportunity">
    <span class="film-kicker">MAKE YOUR BUSINESS EASY TO REMEMBER</span>
    <div class="film-copy"><h2 class="film-headline"><span>One link.</span><span class="film-outline">A bigger</span><em>opportunity.</em></h2></div>
-   <div class="film-support"><p>Make every introduction count. Make your business easier to discover.</p><a class="film-continue" href="#services">DISCOVER WHAT WE DO <b>↓</b></a></div>
+   <div class="film-support"><p>Give people a reason to remember you—and a clear next step to connect, explore and choose your business.</p><a class="film-continue" href="#services">DISCOVER WHAT WE DO <b>↓</b></a></div>
    <div class="card-art" aria-hidden="true"><div class="art-orbit"></div><div class="art-cube"><i></i><i></i><i></i></div><span class="art-spark a">✳</span><span class="art-spark b">↗</span></div>
   </article>
  </div>
