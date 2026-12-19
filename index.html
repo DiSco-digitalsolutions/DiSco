@@ -460,17 +460,17 @@ body{background:var(--paper);color:var(--ink)}
 .work-head h2 .work-type-line:first-child{color:inherit;text-shadow:none}
 .work-head h2 .work-type-accent{color:#f15a3a;text-shadow:0 0 10px #f15a3a44,0 0 24px #f15a3a2b}
 .work{transform-origin:50% 42%;position:relative;z-index:0;transition:box-shadow .35s ease}
-.work.work-highlight-pop{z-index:4;animation:workSpotlightLift 1.15s cubic-bezier(.19,1,.22,1) both;box-shadow:0 34px 85px #21172d30}
+.work.work-highlight-pop{z-index:4;animation:workSpotlightLift 1.2s cubic-bezier(.19,1,.22,1) both}
 @keyframes workSpotlightLift{
- 0%,100%{transform:perspective(1500px) translateY(0) rotateX(0) scale(1);box-shadow:0 0 0 #21172d00}
- 38%{transform:perspective(1500px) translateY(-17px) rotateX(1.15deg) scale(1.008);box-shadow:0 34px 85px #21172d30}
+ 0%,100%{transform:perspective(1400px) translate3d(0,0,0) rotateX(0) scale(1);box-shadow:0 0 0 rgba(33,23,45,0)}
+ 36%{transform:perspective(1400px) translate3d(0,-19px,34px) rotateX(1.8deg) scale(1.012);box-shadow:0 30px 58px rgba(33,23,45,.24),0 8px 18px rgba(33,23,45,.12)}
 }
 @media(prefers-reduced-motion:reduce){.work.work-highlight-pop{animation:none;box-shadow:none}}
-/* WORK: acid gallery with high-contrast project rows */
-.work{background:#e5f477;padding:132px 0 145px}
+/* WORK: lavender gallery matched to Brand & Graphic Design */
+.work{background:#9b7af4;padding:132px 0 145px}
 .work:before{color:#21172d09}
 .work-head h2 span{color:#f15a3a}
-.work-head p{color:#544f3e}
+.work-head p{color:#21172d}
 .project-list{border-color:#21172d55}
 .project{border-color:#21172d55;min-height:190px;grid-template-columns:75px minmax(0,1fr) 190px 56px;transition:padding .55s var(--ease),color .45s,transform .55s var(--ease)}
 .project:before{transform:scaleY(0);transform-origin:top;transition:transform .65s var(--ease)}
