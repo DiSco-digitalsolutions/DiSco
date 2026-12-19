@@ -1240,6 +1240,82 @@ body{background:var(--paper);color:var(--ink)}
  .work-cards-dealt .project{animation:none!important;opacity:1!important}
 }
 
+
+/* Selected projects: warm DiSco orange + vertical scroll-reveal cards */
+.work{background:#ff4b25!important;color:#24172f!important;overflow:hidden!important}
+.work-head h2{color:#24172f!important}
+.work-head h2 span,.work-head h2 .work-type-accent{color:#fff0df!important;text-shadow:none!important;-webkit-text-stroke:0!important}
+.work-head p{color:#5a2630!important}
+.project-list{
+ display:flex!important;flex-direction:column!important;align-items:center!important;
+ gap:18px!important;height:auto!important;max-width:760px!important;
+ margin:24px auto 0!important;padding:0 12px 12px!important;
+ perspective:none!important;transform:none!important;overflow:visible!important;
+}
+.project-list:before,.project-list:after{display:none!important;content:none!important}
+.project{
+ position:relative!important;left:auto!important;top:auto!important;
+ width:100%!important;height:190px!important;min-height:190px!important;
+ padding:22px 25px!important;margin:0!important;
+ display:flex!important;flex-direction:row!important;align-items:center!important;
+ justify-content:space-between!important;gap:18px!important;
+ border:1.5px solid #281a32!important;border-radius:4px 22px 4px 22px!important;
+ background:#ffe9d9!important;color:#24172f!important;
+ box-shadow:5px 6px 0 #2a1a32!important;
+ transform:none!important;opacity:0!important;
+ animation:none!important;will-change:transform,opacity;
+ transition:background .3s ease,box-shadow .3s ease!important;
+}
+.project:nth-child(1),.project:nth-child(2),.project:nth-child(3){background:#ffe9d9!important;z-index:auto!important}
+.project:before{content:"";position:absolute!important;left:0!important;top:0!important;bottom:0!important;right:auto!important;width:9px!important;height:auto!important;border-radius:0!important;background:#ff6a3d!important;opacity:1!important;transform:none!important}
+.project:nth-child(2):before{background:#d9ff62!important}
+.project:nth-child(3):before{background:#9b79ed!important}
+.project-top{display:flex!important;flex-direction:column!important;gap:8px!important;min-width:85px!important;color:#4b3548!important;font:9px var(--mono)!important}
+.project-top b{font-size:26px!important;color:#24172f!important}
+.project-main{flex:1!important;display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:8px!important}
+.project-main strong{font:800 clamp(30px,5vw,54px)/.9 var(--display)!important;letter-spacing:-.085em!important;color:#24172f!important;text-shadow:none!important;overflow-wrap:anywhere!important}
+.project-main small{font:9px var(--mono)!important;letter-spacing:.1em!important;color:#6d4a50!important}
+.project-bottom{display:flex!important;align-items:center!important;gap:10px!important;min-width:130px!important;padding:0!important;border:0!important;color:#38233a!important;font:8px var(--mono)!important;letter-spacing:.06em!important}
+.project-bottom b{font-size:25px!important;color:#24172f!important}
+.project:after{display:none!important}
+.project:hover,.project.reveal.is-visible:hover{
+ padding:22px 25px!important;background:#d9ff62!important;
+ box-shadow:8px 9px 0 #2a1a32!important;transform:translateY(-4px)!important;
+}
+.project.project-entered{opacity:1!important;animation:projectScrollIn .8s cubic-bezier(.2,.8,.2,1) both!important}
+.project:nth-child(2).project-entered{animation-delay:.08s!important}
+.project:nth-child(3).project-entered{animation-delay:.08s!important}
+@keyframes projectScrollIn{
+ 0%{opacity:0;transform:translate3d(0,55px,-80px) rotateX(12deg) scale(.96)}
+ 65%{opacity:1;transform:translate3d(0,-5px,12px) rotateX(-2deg) scale(1.01)}
+ 100%{opacity:1;transform:translate3d(0,0,0) rotateX(0) scale(1)}
+}
+.project-note{color:#542b38!important;text-align:center!important;margin-top:18px!important;font:9px var(--mono)!important;letter-spacing:.1em!important}
+@media(max-width:760px){
+ .work{padding:42px 0 55px!important}
+ .work-head{margin-bottom:15px!important}
+ .work-head h2{font-size:clamp(44px,11.5vw,66px)!important;line-height:.92!important}
+ .work-head p{font-size:11px!important;line-height:1.55!important}
+ .project-list{gap:13px!important;margin-top:18px!important;padding:0 2px 8px!important}
+ .project{height:145px!important;min-height:145px!important;padding:15px 13px 15px 17px!important;gap:9px!important;border-radius:3px 17px 3px 17px!important}
+ .project:before{width:6px!important}
+ .project-top{min-width:43px!important;font-size:6px!important;letter-spacing:0!important;gap:5px!important}
+ .project-top b{font-size:19px!important}
+ .project-main{gap:6px!important}
+ .project-main strong{font-size:clamp(22px,7vw,34px)!important;letter-spacing:-.08em!important}
+ .project-main small{font-size:6px!important;letter-spacing:.03em!important}
+ .project-bottom{min-width:65px!important;max-width:74px!important;font-size:5.5px!important;line-height:1.5!important;letter-spacing:0!important;gap:3px!important}
+ .project-bottom b{font-size:19px!important}
+ .project:hover,.project.reveal.is-visible:hover{padding:15px 13px 15px 17px!important}
+ .project-note{font-size:6.5px!important;margin-top:10px!important}
+}
+@media(max-width:370px){
+ .project{padding-left:13px!important;gap:6px!important}
+ .project-top{min-width:36px!important}
+ .project-bottom{min-width:56px!important;max-width:60px!important;font-size:5px!important}
+}
+@media(prefers-reduced-motion:reduce){.project,.project.project-entered{opacity:1!important;animation:none!important;transform:none!important}}
+
 </style>
 </head>
 <body>
@@ -1386,6 +1462,19 @@ body{background:var(--paper);color:var(--ink)}
  window.addEventListener('scroll',updateProgress,{passive:true});updateProgress();
  const revealObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('is-visible');revealObserver.unobserve(entry.target)}}),{threshold:.13});
  document.querySelectorAll('.reveal').forEach(el=>revealObserver.observe(el));
+ // Each project card enters in sequence as the visitor scrolls down the list.
+ const projectCards=[...document.querySelectorAll('.project')];
+ if(projectCards.length){
+  if(reduced){projectCards.forEach(card=>card.classList.add('project-entered'));}
+  else{
+   const projectObserver=new IntersectionObserver(entries=>{
+    entries.forEach(entry=>{
+     if(entry.isIntersecting){entry.target.classList.add('project-entered');projectObserver.unobserve(entry.target);}
+    });
+   },{threshold:.18,rootMargin:'0px 0px -8% 0px'});
+   projectCards.forEach(card=>projectObserver.observe(card));
+  }
+ }
  // Selected Projects gets one focused reveal the first time it enters view.
  const workSection=document.getElementById('work');
  const workLines=[...document.querySelectorAll('.work-type-line')];
