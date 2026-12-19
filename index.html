@@ -1175,15 +1175,15 @@ header.topbar{position:relative!important;z-index:20!important}
 
 /* Definitive visible stack pass — overrides earlier experimental intro rules. */
 #film-intro{display:block!important;position:relative!important;height:auto!important;min-height:0!important;overflow:visible!important;isolation:isolate!important}
-#film-intro .film-scenes{display:block!important;position:relative!important;overflow:visible!important;perspective:1400px!important;transform-style:preserve-3d!important;padding:0 0 8vh!important}
-#film-intro .film-scene{position:sticky!important;top:7svh!important;height:66svh!important;min-height:400px!important;max-height:620px!important;margin:0 auto 36vh!important;transform-origin:center top!important;transform-style:preserve-3d!important;backface-visibility:hidden!important;will-change:transform,filter!important;opacity:1!important;visibility:visible!important}
+#film-intro .film-scenes{display:block!important;position:relative!important;overflow:visible!important;perspective:1600px!important;transform-style:preserve-3d!important;padding:0!important;margin:0!important}
+#film-intro .film-scene{position:sticky!important;top:7svh!important;height:56svh!important;min-height:340px!important;max-height:520px!important;margin:0 auto!important;transform-origin:center center!important;transform-style:preserve-3d!important;backface-visibility:hidden!important;will-change:transform,filter!important;opacity:1!important;visibility:visible!important}
 #film-intro .film-scene:nth-child(1){z-index:1!important}
 #film-intro .film-scene:nth-child(2){z-index:2!important}
 #film-intro .film-scene:nth-child(3){z-index:3!important}
 #film-intro .film-scene:nth-child(4){z-index:4!important}
 @media(max-width:760px){
- #film-intro{padding:16px 12px 7vh!important}
- #film-intro .film-scene{top:6svh!important;height:59svh!important;min-height:350px!important;max-height:490px!important;margin-bottom:31vh!important;padding:23px 19px!important}
+ #film-intro{padding:12px 12px 0!important}
+ #film-intro .film-scene{top:6svh!important;height:51svh!important;min-height:290px!important;max-height:410px!important;margin:0!important;padding:20px 17px!important}
 }
 </style>
 </head>
@@ -1351,7 +1351,8 @@ if('IntersectionObserver' in window&&!window.matchMedia('(prefers-reduced-motion
     progress=clamp((startLine-nextTop)/(startLine-finishLine),0,1);
    }
    card.style.zIndex=String(i+1);
-   card.style.transform='perspective(1400px) translate3d(0,'+(-progress*42)+'px,'+(-progress*230)+'px) rotateX('+(progress*8)+'deg) scale('+(1-progress*.14)+')';
+   const side=(i%2===0?1:-1);
+   card.style.transform='perspective(1600px) translate3d('+(side*progress*34)+'px,'+(-progress*28)+'px,'+(-progress*260)+'px) rotateX('+(progress*7)+'deg) rotateY('+(side*progress*9)+'deg) rotateZ('+(side*progress*2.2)+'deg) scale('+(1-progress*.13)+')';
    card.style.filter='brightness('+(1-progress*.24)+') saturate('+(1-progress*.08)+')';
   });
  }
