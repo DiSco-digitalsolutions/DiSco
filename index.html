@@ -58,7 +58,7 @@ button{font:inherit}
 .film-kicker{grid-column:1/-1;align-self:start;position:relative;z-index:2;font:10px var(--mono);letter-spacing:.15em;text-transform:uppercase;display:flex;align-items:center;gap:10px}
 .film-kicker:before{content:"";width:22px;height:1px;background:currentColor;opacity:.65}
 .film-copy{align-self:center;position:relative;z-index:2;max-width:780px}
-.film-headline{font:700 clamp(48px,7.8vw,104px)/.88 var(--display);letter-spacing:-.09em;margin:12px 0 0;max-width:850px}
+.film-headline{font:700 clamp(48px,7.8vw,104px)/.84 var(--display);letter-spacing:-.09em;margin:0;max-width:850px}
 .film-headline span,.film-headline em{display:block}
 .film-headline em{font-style:normal}
 .scene-two .film-headline{font-size:clamp(44px,6.7vw,88px)}
@@ -619,13 +619,13 @@ body{background:var(--paper);color:var(--ink)}
 .film-copy{width:min(850px,76%);position:relative;z-index:2}
 .film-headline{max-width:900px}
 .film-support{max-width:470px}
-.scene-one .film-headline .has-word{display:inline-block;color:var(--card-ink);font-style:normal;font-weight:950;letter-spacing:-.075em}
 @media(min-width:761px){
- .film-intro{min-height:100svh;padding:clamp(24px,4vh,44px) 0 18px;justify-content:center}
- .film-topline{margin-bottom:clamp(8px,1.5vh,16px)}
- .film-stage{height:clamp(390px,61vh,540px)}
- .film-bottom{margin-top:clamp(8px,1.5vh,16px)}
- .film-copy{width:78%}
+ .film-intro{min-height:0;padding:22px 0 14px;justify-content:center}
+ .film-topline{margin-bottom:10px}
+ .film-stage{height:clamp(370px,55vh,490px)}
+ .film-bottom{margin-top:10px}
+ .film-copy{width:78%;transform:translateY(-10px)}
+ .film-headline em{margin-top:-.025em}
 }
 @media(max-width:760px){
  .film-intro{padding-top:24px}
@@ -648,8 +648,8 @@ body{background:var(--paper);color:var(--ink)}
  <div class="film-topline"><span class="eyebrow"><i class="live-dot"></i> A LITTLE INTRODUCTION</span><span class="film-top-note">DiSco / IDEAS IN MOTION</span></div>
  <div class="film-stage" id="film-stage">
   <article class="film-scene scene-one is-active" aria-label="Every business has something worth sharing">
-   <span class="film-kicker">EVERY BUSINESS HAS SOMETHING WORTH SHARING</span>
-   <div class="film-copy"><h1 class="film-headline"><span>Every business</span><span class="film-outline"><span class="has-word">has</span> something</span><em>worth sharing.</em></h1></div>
+   <span class="film-kicker">YOUR STORY, IN ONE PLACE</span>
+   <div class="film-copy"><h1 class="film-headline"><span>Every business.</span><em>Something worth sharing.</em></h1></div>
    <p class="film-support">But explaining it all, every single time, isn’t easy.</p>
    <div class="card-art" aria-hidden="true"></div>
   </article>
