@@ -1594,44 +1594,6 @@ html body .contact::after{
 }
 
 
-/* Mobile services: stable, readable grid; no hidden cards or staggered fixed-row clipping. */
-@media(max-width:760px){
- .services{overflow:visible!important;padding:54px 0 52px!important}
- .services-wrap{overflow:visible!important}
- .services-grid{
-  display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
-  grid-template-rows:none!important;grid-auto-rows:minmax(190px,auto)!important;
-  gap:12px!important;padding:8px 2px 12px!important;overflow:visible!important;
-  align-items:stretch!important;
- }
- .services-grid .service-card,
- .services-grid .service-card:nth-child(n){
-  grid-column:auto!important;grid-row:auto!important;
-  width:auto!important;height:auto!important;min-height:190px!important;
-  margin:0!important;padding:17px 14px!important;
-  rotate:0deg!important;transform:none!important;opacity:1!important;
-  overflow:hidden!important;border-radius:12px!important;
-  transition:transform .28s ease,box-shadow .28s ease!important;
-  animation:none!important;
- }
- .services-grid .service-card:nth-child(1){grid-column:1 / -1!important;min-height:178px!important}
- .services-grid .service-card-content{max-width:100%!important}
- .services-grid .service-card h3{font-size:clamp(21px,5.5vw,28px)!important;line-height:1!important;margin:12px 0 8px!important}
- .services-grid .service-card p{font-size:10px!important;line-height:1.5!important;max-width:100%!important}
- .services-grid .service-card-top{font-size:7px!important;letter-spacing:.08em!important}
- .services-grid .service-tags{display:flex!important;gap:4px!important;flex-wrap:wrap!important;margin-top:10px!important}
- .services-grid .service-tags span{font-size:6.5px!important;padding:4px 6px!important}
- .services-grid .service-card:before{height:22px!important;opacity:.28!important}
- .services-grid .service-card:hover,
- .services-grid .service-card.is-picked{transform:translateY(-3px)!important;rotate:0deg!important}
- .services-grid.has-selection .service-card:not(.is-picked){transform:none!important;opacity:1!important}
-}
-@media(max-width:380px){
- .services-grid{grid-template-columns:1fr!important}
- .services-grid .service-card:nth-child(1){grid-column:auto!important}
- .services-grid .service-card,.services-grid .service-card:nth-child(1){min-height:176px!important}
-}
-
 </style>
 </head>
 <body>
@@ -1836,8 +1798,19 @@ html body .contact::after{
   workObserver.observe(workSection);
  }
  const serviceSection=document.querySelector('.services');
- // Keep every service card visible on mobile immediately; avoid scroll-observer timing glitches.
- if(serviceSection){serviceSection.classList.add('is-visible');serviceSection.querySelectorAll('.service-card').forEach(card=>card.classList.add('in-view'));}
+ if(serviceSection){
+  const serviceObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{
+   if(entry.isIntersecting){
+    entry.target.classList.add('is-visible');
+    entry.target.querySelectorAll('.service-card').forEach((card,i)=>{
+     card.style.transitionDelay=(i*85)+'ms';
+     requestAnimationFrame(()=>card.classList.add('in-view'));
+    });
+    serviceObserver.unobserve(entry.target);
+   }
+  }),{threshold:.08});
+  serviceObserver.observe(serviceSection);
+ }
  // The four fully-written intro cards move as a 3D deck; wheel/touch can take control.
  const intro=document.getElementById('film-intro'),cards=[...document.querySelectorAll('.film-scene')],count=document.getElementById('deck-current'),bars=[...document.querySelectorAll('#deck-progress i')];
  let active=0,timer=null,manual=false,finished=false,wheelLock=false,touchY=0,wrapFromRight=false;
