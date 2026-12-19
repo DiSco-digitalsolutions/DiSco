@@ -768,6 +768,57 @@ body{background:var(--paper);color:var(--ink)}
 .work:before{color:#21172d0b!important}
 .project-list,.project{border-color:#21172d55!important}
 
+
+/* Neon violet project zone with a vertically scrollable 3D project stack. */
+.work{background:linear-gradient(135deg,#a64dff 0%,#8c4bff 48%,#d64dff 100%)!important}
+.work:after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 82% 12%,#ff7bd866,transparent 38%),radial-gradient(ellipse at 12% 88%,#5cf5ff35,transparent 34%);mix-blend-mode:screen}
+.work .wrap{position:relative;z-index:1}
+.work-head h2 span{color:#d9ff62!important;text-shadow:0 0 12px #d9ff6290,0 0 28px #d9ff6255!important}
+.work-head p{color:#24133d!important}
+.project-list{
+ max-height:min(560px,68vh);overflow-y:auto;overflow-x:hidden;
+ perspective:1400px;perspective-origin:50% 45%;
+ padding:18px 14px 22px;margin:0 -14px;
+ border:0;scroll-snap-type:y mandatory;overscroll-behavior:contain;
+ scrollbar-width:thin;scrollbar-color:#e5ff62 #ffffff30;
+}
+.project-list::-webkit-scrollbar{width:7px}
+.project-list::-webkit-scrollbar-track{background:#ffffff30;border-radius:10px}
+.project-list::-webkit-scrollbar-thumb{background:#e5ff62;border-radius:10px}
+.project{
+ min-height:154px;margin:0 0 15px;padding:25px 22px;border:1px solid #ffffff80;
+ border-radius:17px;background:linear-gradient(115deg,#ffffffed,#f5eaffdf);
+ box-shadow:0 12px 0 #32105c28,0 22px 38px #32105c35;
+ transform:perspective(1100px) rotateX(3deg) translateZ(0);
+ transform-origin:50% 50%;animation:none!important;will-change:transform;
+ scroll-snap-align:start;transition:transform .4s ease,box-shadow .4s ease,color .4s ease;
+}
+.project:nth-child(2){transform:perspective(1100px) rotateX(-2deg) rotateY(-1deg)}
+.project:nth-child(3){transform:perspective(1100px) rotateX(2deg) rotateY(1deg)}
+.project.reveal.is-visible{transform:perspective(1100px) rotateX(2deg) translateZ(0)}
+.project:nth-child(2).reveal.is-visible{transform:perspective(1100px) rotateX(-2deg) rotateY(-1deg)}
+.project:nth-child(3).reveal.is-visible{transform:perspective(1100px) rotateX(2deg) rotateY(1deg)}
+.project:hover,.project.reveal.is-visible:hover{
+ transform:perspective(1100px) rotateX(0) translateY(-5px) translateZ(22px)!important;
+ box-shadow:0 7px 0 #32105c20,0 28px 48px #32105c55;
+}
+.project:nth-child(1){--project:#d9ff62;--project-ink:#21182e}
+.project:nth-child(2){--project:#66f2ff;--project-ink:#21182e}
+.project:nth-child(3){--project:#ff8bd6;--project-ink:#21182e}
+.project:before{border-radius:16px}
+.project-list .project:last-child{margin-bottom:0}
+.project-note{color:#24133d!important}
+@media(max-width:760px){
+ .work{background:linear-gradient(145deg,#a64dff 0%,#8c4bff 52%,#d64dff 100%)!important}
+ .project-list{max-height:450px;padding:12px 9px 18px;margin:0 -9px}
+ .project{min-height:138px;margin-bottom:12px;padding:20px 14px;border-radius:14px;grid-template-columns:27px minmax(0,1fr) 37px;gap:10px}
+ .project.reveal.is-visible{transform:perspective(900px) rotateX(2deg)!important}
+ .project:nth-child(2).reveal.is-visible{transform:perspective(900px) rotateX(-2deg) rotateY(-1deg)!important}
+ .project:nth-child(3).reveal.is-visible{transform:perspective(900px) rotateX(2deg) rotateY(1deg)!important}
+ .project:hover,.project.reveal.is-visible:hover{transform:perspective(900px) translateY(-3px) translateZ(12px)!important}
+}
+@media(prefers-reduced-motion:reduce){.project{animation:none!important;transform:none!important}}
+
 </style>
 </head>
 <body>
