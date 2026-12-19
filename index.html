@@ -1548,6 +1548,33 @@ html body .contact::after{
  .work-title .work-type-accent:after{transform:scaleX(1)!important;animation:none!important}
 }
 
+
+/* Selected project cards: clean white with crisp black outlines */
+.work .project,
+.work .project:nth-child(1),
+.work .project:nth-child(2),
+.work .project:nth-child(3){
+ background:#fff!important;
+ background-image:none!important;
+ border:1.6px solid #21172d!important;
+ box-shadow:0 5px 0 #21172d!important;
+ color:#21172d!important;
+}
+.work .project:before{background:#21172d!important;width:4px!important}
+.work .project.project-entered{
+ animation:projectLimePop 1.55s cubic-bezier(.18,.82,.2,1) both,projectWhiteFloat 5.2s ease-in-out 1.55s infinite!important;
+}
+.work .project:nth-child(2).project-entered{animation-delay:0s, .7s!important}
+.work .project:nth-child(3).project-entered{animation-delay:0s, 1.4s!important}
+.work .project:hover{animation-play-state:paused!important}
+@keyframes projectWhiteFloat{
+ 0%,100%{transform:translate3d(0,0,0)}
+ 50%{transform:translate3d(0,-5px,0)}
+}
+@media(prefers-reduced-motion:reduce){
+ .work .project.project-entered{animation:none!important;opacity:1!important;transform:none!important}
+}
+
 </style>
 </head>
 <body>
