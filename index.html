@@ -1223,15 +1223,30 @@ header.topbar{position:relative!important;z-index:20!important}
  #film-intro .film-continue{font-size:10px!important;padding:12px 15px!important}
 }
 
-/* VIAJE-inspired festival palette: vivid, warm, high-contrast, without copying the reference. */
-#film-intro .scene-one{background:radial-gradient(ellipse at 88% 12%,#ffca57 0,transparent 29%),linear-gradient(132deg,#ff4e36 0%,#f66b3c 52%,#f49a48 100%)!important;color:#24131b!important}
-#film-intro .scene-two{background:radial-gradient(ellipse at 12% 88%,#ff78b7 0,transparent 35%),linear-gradient(132deg,#35164f 0%,#5b236d 54%,#8c347e 100%)!important;color:#fff8f2!important}
-#film-intro .scene-three{background:radial-gradient(ellipse at 84% 14%,#fff3a1 0,transparent 30%),linear-gradient(132deg,#f4e94e 0%,#e8d93e 48%,#d5d64a 100%)!important;color:#211b25!important}
-#film-intro .scene-four{background:radial-gradient(ellipse at 90% 10%,#ff9bb7 0,transparent 32%),linear-gradient(132deg,#e93472 0%,#ed4a70 50%,#b83d80 100%)!important;color:#fff8f6!important}
-#film-intro .scene-one .film-outline,#film-intro .scene-three .film-outline{-webkit-text-stroke-color:currentColor!important}
-#film-intro .scene-two .film-outline,#film-intro .scene-four .film-outline{-webkit-text-stroke-color:#fff8f2!important}
+/* New non-orange card palette: four clearly different VIAJE-energy colour worlds. */
+#film-intro .film-scenes .film-scene.scene-one{background:radial-gradient(ellipse at 88% 12%,#73e8d4 0,transparent 31%),linear-gradient(132deg,#075b60 0%,#087d78 54%,#22a69a 100%)!important;color:#f7fffb!important}
+#film-intro .film-scenes .film-scene.scene-two{background:radial-gradient(ellipse at 12% 88%,#a99cff 0,transparent 34%),linear-gradient(132deg,#30206f 0%,#5033a4 55%,#7449bd 100%)!important;color:#fffaff!important}
+#film-intro .film-scenes .film-scene.scene-three{background:radial-gradient(ellipse at 86% 14%,#f8ff9d 0,transparent 31%),linear-gradient(132deg,#d9ef55 0%,#b9df45 52%,#8fcf55 100%)!important;color:#17251b!important}
+#film-intro .film-scenes .film-scene.scene-four{background:radial-gradient(ellipse at 90% 10%,#ff9fc9 0,transparent 32%),linear-gradient(132deg,#a91f65 0%,#d52e79 52%,#ed568d 100%)!important;color:#fffaff!important}
+#film-intro .film-scenes .scene-one .film-kicker{color:#a8fff0!important}
+#film-intro .film-scenes .scene-two .film-kicker{color:#e3dcff!important}
+#film-intro .film-scenes .scene-three .film-kicker{color:#30461c!important}
+#film-intro .film-scenes .scene-four .film-kicker{color:#ffd4e6!important}
+#film-intro .film-scenes .scene-one .film-outline,#film-intro .film-scenes .scene-two .film-outline,#film-intro .film-scenes .scene-four .film-outline{-webkit-text-stroke-color:currentColor!important}
+#film-intro .film-scenes .scene-three .film-outline{-webkit-text-stroke-color:#17251b!important}
 #film-intro .film-scenes::before,#film-intro .film-scenes::after{display:none!important;content:none!important;opacity:0!important;visibility:hidden!important}
 #film-intro .film-bottom::before,#film-intro .film-bottom::after{display:none!important;content:none!important}
+#services.services-auto-enter .services-top{animation:whatWeDoArrive .85s cubic-bezier(.2,.75,.2,1) both}
+#services.services-auto-enter .service-card{animation:whatWeDoCard .75s cubic-bezier(.2,.75,.2,1) both}
+#services.services-auto-enter .service-card:nth-child(2){animation-delay:.08s}
+#services.services-auto-enter .service-card:nth-child(3){animation-delay:.16s}
+#services.services-auto-enter .service-card:nth-child(4){animation-delay:.24s}
+#services.services-auto-enter .service-card:nth-child(5){animation-delay:.32s}
+#services.services-auto-enter .service-card:nth-child(6){animation-delay:.4s}
+#services.services-auto-enter .service-card:nth-child(7){animation-delay:.48s}
+@keyframes whatWeDoArrive{from{opacity:0;transform:translateY(48px) scale(.97);filter:blur(7px)}to{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}}
+@keyframes whatWeDoCard{from{opacity:0;transform:translateY(38px) rotateX(8deg) scale(.97)}to{opacity:1;transform:translateY(0) rotateX(0) scale(1)}}
+@media(prefers-reduced-motion:reduce){#services.services-auto-enter .services-top,#services.services-auto-enter .service-card{animation:none!important}}
 
 </style>
 </head>
@@ -1378,14 +1393,15 @@ if('IntersectionObserver' in window&&!window.matchMedia('(prefers-reduced-motion
  else play();
 })();
 
-/* Strong, scroll-led 3D stack: each incoming card covers the one before it. */
+/* Scroll-led 3D stack, then automatically reveal and animate What We Do. */
 (function(){
  const intro=document.getElementById('film-intro');
  if(!intro)return;
  const cards=Array.from(intro.querySelectorAll('.film-scene'));
+ const services=document.getElementById('services');
  if(!cards.length)return;
  const clamp=(v,min,max)=>Math.max(min,Math.min(max,v));
- let raf=0,autoTimer=null,autoActive=false,userInterrupted=false;
+ let raf=0,autoTimer=null,autoActive=false,userInterrupted=false,finished=false;
  function update(){
   raf=0;
   const vh=window.innerHeight||800;
@@ -1404,10 +1420,32 @@ if('IntersectionObserver' in window&&!window.matchMedia('(prefers-reduced-motion
  window.addEventListener('resize',schedule,{passive:true});
  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(schedule);
  update();
- function stopAuto(){userInterrupted=true;autoActive=false;if(autoTimer)clearTimeout(autoTimer)}
+ function stopAuto(){if(finished)return;userInterrupted=true;autoActive=false;if(autoTimer)clearTimeout(autoTimer)}
  ['wheel','touchstart','pointerdown','keydown'].forEach(evt=>window.addEventListener(evt,stopAuto,{passive:true,once:true}));
+ function animateWhatWeDo(){
+  if(finished||userInterrupted||!services)return;
+  finished=true;
+  services.classList.add('services-auto-enter');
+  const top=services.querySelector('.services-top');
+  if(top)top.classList.add('visible');
+  const cards=Array.from(services.querySelectorAll('.service-card'));
+  cards.forEach((card,i)=>{
+   card.classList.add('visible','service-in');
+   const nodes=[card.querySelector('.service-card-top span'),card.querySelector('.service-card-main h3'),card.querySelector('.service-card-main p'),...card.querySelectorAll('.service-pills span')].filter(Boolean);
+   nodes.forEach((node,j)=>setTimeout(()=>node.classList.add('type-on'),i*170+j*65));
+  });
+  services.querySelectorAll('.services-top h2,.services-intro p').forEach((node,i)=>setTimeout(()=>node.classList.add('type-on'),i*180));
+ }
+ function finishIntro(){
+  if(userInterrupted||finished||!services)return;
+  autoActive=false;
+  const target=window.scrollY+services.getBoundingClientRect().top-(window.innerHeight||800)*.04;
+  window.scrollTo({top:target,behavior:'smooth'});
+  autoTimer=setTimeout(animateWhatWeDo,650);
+ }
  function autoStep(index){
-  if(userInterrupted||index>=cards.length)return;
+  if(userInterrupted)return;
+  if(index>=cards.length){finishIntro();return}
   const stickyTop=(window.innerHeight||800)*.07;
   const target=window.scrollY+cards[index].getBoundingClientRect().top-stickyTop;
   autoActive=true;
@@ -1415,6 +1453,6 @@ if('IntersectionObserver' in window&&!window.matchMedia('(prefers-reduced-motion
   autoTimer=setTimeout(()=>{schedule();if(!userInterrupted)autoTimer=setTimeout(()=>autoStep(index+1),500)},900);
  }
  const introTop=intro.getBoundingClientRect().top+window.scrollY;
- const startAuto=()=>{if(userInterrupted||autoActive)return;if(window.scrollY+window.innerHeight>introTop+60)autoStep(1)};
+ const startAuto=()=>{if(userInterrupted||autoActive||finished)return;if(window.scrollY+window.innerHeight>introTop+60)autoStep(1)};
  autoTimer=setTimeout(startAuto,1400);
 })();</script>
