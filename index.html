@@ -819,6 +819,115 @@ body{background:var(--paper);color:var(--ink)}
 }
 @media(prefers-reduced-motion:reduce){.project{animation:none!important;transform:none!important}}
 
+
+
+/* SELECTED PROJECTS — type, highlight, then deal three cards from one deck. */
+.work{isolation:isolate;overflow:hidden}
+.work:after{z-index:0;transition:opacity .5s}
+.work-head{position:relative;z-index:2}
+.work-head h2{min-height:1.7em}
+.work-highlight-pop{animation:workSectionPop .9s cubic-bezier(.18,.85,.25,1) both}
+.work-highlight-pop:after{opacity:1!important;filter:brightness(1.22)}
+@keyframes workSectionPop{
+  0%{transform:translateY(0) scale(1);filter:brightness(1)}
+  38%{transform:translateY(-9px) scale(1.012);filter:brightness(1.12)}
+  72%{transform:translateY(2px) scale(.998);filter:brightness(1.04)}
+  100%{transform:translateY(0) scale(1);filter:brightness(1)}
+}
+.project-list{
+ position:relative;z-index:1;height:410px;max-height:none;overflow:visible;
+ margin:0;padding:0;border:0;perspective:1600px;perspective-origin:50% 48%;
+ display:block;scroll-snap-type:none;isolation:isolate;
+}
+.project-list:before,.project-list:after{
+ content:"";position:absolute;left:50%;top:50%;width:clamp(190px,22vw,270px);height:330px;
+ border-radius:18px;background:linear-gradient(145deg,#fff9f1,#e9dcff);
+ border:1px solid #ffffffb8;box-shadow:0 15px 0 #32105c25,0 28px 48px #32105c38;
+ opacity:0;pointer-events:none;transform:translate(-50%,-50%) rotate(-9deg) scale(.76);
+}
+.project-list:after{background:linear-gradient(145deg,#d9ff62,#a4f4ff);transform:translate(-50%,-50%) rotate(7deg) scale(.79)}
+.work-cards-dealt .project-list:before{animation:deckBack .65s ease-out both}
+.work-cards-dealt .project-list:after{animation:deckFront .7s .08s ease-out both}
+@keyframes deckBack{0%{opacity:0;transform:translate(-50%,-50%) rotate(-9deg) scale(.65)}45%{opacity:.9}100%{opacity:.65;transform:translate(-50%,-50%) rotate(-8deg) scale(.88)}}
+@keyframes deckFront{0%{opacity:0;transform:translate(-50%,-50%) rotate(7deg) scale(.65)}45%{opacity:.95}100%{opacity:.8;transform:translate(-50%,-50%) rotate(6deg) scale(.9)}}
+.project{
+ --deal-x:0px;--deal-y:0px;--deal-rot:0deg;--deal-yaw:0deg;
+ position:absolute;left:50%;top:50%;width:clamp(190px,22vw,270px);height:330px;
+ min-height:0;margin:0;padding:20px 19px;border:1px solid #ffffffb8;border-radius:18px;
+ display:flex;flex-direction:column;justify-content:space-between;align-items:stretch;gap:0;
+ overflow:hidden;isolation:isolate;opacity:0;color:#24172f;
+ background:linear-gradient(155deg,#fffaf2 0%,#f5eaff 100%);
+ box-shadow:0 13px 0 #32105c28,0 28px 48px #32105c45;
+ transform:translate(-50%,-50%) translate3d(0,85px,-190px) rotateY(0) rotateZ(0) scale(.58);
+ transform-origin:50% 50%;animation:none!important;will-change:transform,opacity;
+ transition:box-shadow .35s ease,filter .35s ease;
+}
+.project:before{inset:0;border-radius:17px;z-index:-1;transform:scaleY(0);transform-origin:bottom;transition:transform .45s var(--ease);background:var(--project)}
+.project:nth-child(1){--project:#d9ff62;--project-ink:#21182e;--deal-x:-270px;--deal-y:13px;--deal-rot:-8deg;--deal-yaw:17deg;z-index:2}
+.project:nth-child(2){--project:#66f2ff;--project-ink:#21182e;--deal-x:0px;--deal-y:-5px;--deal-rot:0deg;--deal-yaw:0deg;z-index:3;background:linear-gradient(155deg,#fffdf6,#f1eaff)}
+.project:nth-child(3){--project:#ff8bd6;--project-ink:#21182e;--deal-x:270px;--deal-y:13px;--deal-rot:8deg;--deal-yaw:-17deg;z-index:2;background:linear-gradient(155deg,#fff8fc,#f6e5ff)}
+.work-cards-dealt .project{animation:dealProject 1.25s cubic-bezier(.16,.82,.2,1) both!important}
+.work-cards-dealt .project:nth-child(1){animation-delay:0s!important}
+.work-cards-dealt .project:nth-child(2){animation-delay:.16s!important}
+.work-cards-dealt .project:nth-child(3){animation-delay:.32s!important}
+@keyframes dealProject{
+  0%{opacity:0;transform:translate(-50%,-50%) translate3d(0,75px,-220px) rotateY(0) rotateZ(0) scale(.56)}
+  38%{opacity:1;transform:translate(-50%,-50%) translate3d(var(--deal-x),var(--deal-y),100px) rotateY(var(--deal-yaw)) rotateZ(var(--deal-rot)) scale(1.035)}
+  100%{opacity:1;transform:translate(-50%,-50%) translate3d(var(--deal-x),var(--deal-y),0) rotateY(var(--deal-yaw)) rotateZ(var(--deal-rot)) scale(1)}
+}
+.project-top,.project-bottom{display:flex;align-items:center;justify-content:space-between;gap:8px;font:9px var(--mono);letter-spacing:.09em}
+.project-top{color:#5d526b}
+.project-top b{font:22px var(--sans);color:#24172f}
+.project-main{display:flex;flex-direction:column;gap:11px;position:relative;z-index:2}
+.project-main strong{font:800 clamp(30px,4vw,49px)/.9 var(--display);letter-spacing:-.09em;overflow-wrap:anywhere}
+.project-main small{font:9px var(--mono);letter-spacing:.11em;color:#51445f}
+.project-bottom{padding-top:14px;border-top:1px solid #24172f45;color:#24172f;font-size:8px}
+.project-bottom b{font:22px var(--sans);transition:transform .3s}
+.project:hover,.project.reveal.is-visible:hover{padding:20px 19px;color:#24172f;filter:brightness(1.015);box-shadow:0 9px 0 #32105c20,0 34px 55px #32105c60;transform:translate(-50%,-50%) translate3d(var(--deal-x),calc(var(--deal-y) - 8px),25px) rotateY(var(--deal-yaw)) rotateZ(var(--deal-rot)) scale(1.025)!important}
+.project:hover:before{transform:scaleY(1)}
+.project:hover .project-bottom b{transform:translate(3px,-3px)}
+.project-note{margin-top:5px}
+.work-cards-dealt .project-list:before,.work-cards-dealt .project-list:after{z-index:0}
+@media(max-width:900px){
+ .project{width:clamp(175px,24vw,220px);height:300px}
+ .project-list{height:360px}
+ .project:nth-child(1){--deal-x:-22vw}
+ .project:nth-child(3){--deal-x:22vw}
+}
+@media(max-width:760px){
+ .work{padding-top:54px!important;padding-bottom:78px!important}
+ .work-head{margin-bottom:18px}
+ .work-head h2{font-size:clamp(48px,12vw,70px);line-height:.9;min-height:1.8em}
+ .work-head p{font-size:11px;margin-top:12px}
+ .project-list{height:285px;margin:0 -2px}
+ .project-list:before,.project-list:after{width:29vw;height:225px;border-radius:13px}
+ .project{width:29vw;height:225px;padding:12px 9px;border-radius:13px}
+ .project:before{border-radius:12px}
+ .project:nth-child(1){--deal-x:-30vw;--deal-y:10px;--deal-rot:-7deg;--deal-yaw:12deg}
+ .project:nth-child(2){--deal-x:0px;--deal-y:-3px;--deal-rot:0deg;--deal-yaw:0deg}
+ .project:nth-child(3){--deal-x:30vw;--deal-y:10px;--deal-rot:7deg;--deal-yaw:-12deg}
+ .project-top{font-size:6px;letter-spacing:.035em}
+ .project-top b{font-size:17px}
+ .project-main{gap:8px}
+ .project-main strong{font-size:clamp(16px,5vw,25px);letter-spacing:-.075em}
+ .project-main small{font-size:6px;letter-spacing:.04em;line-height:1.35}
+ .project-bottom{font-size:5.5px;letter-spacing:.025em;padding-top:8px}
+ .project-bottom b{font-size:17px}
+ .project:hover,.project.reveal.is-visible:hover{padding:12px 9px;transform:translate(-50%,-50%) translate3d(var(--deal-x),calc(var(--deal-y) - 5px),15px) rotateY(var(--deal-yaw)) rotateZ(var(--deal-rot)) scale(1.02)!important}
+ .project-note{font-size:7px;margin-top:0}
+}
+@media(max-width:370px){
+ .project{width:29vw;height:210px}
+ .project-list{height:265px}
+ .project-main strong{font-size:15px}
+ .project-top{font-size:5px}
+ .project-bottom{font-size:5px}
+}
+@media(prefers-reduced-motion:reduce){
+ .project-list:before,.project-list:after{opacity:.45;transform:translate(-50%,-50%) rotate(-4deg) scale(.8)}
+ .project{opacity:1;transform:translate(-50%,-50%) translate3d(var(--deal-x),var(--deal-y),0) rotateY(var(--deal-yaw)) rotateZ(var(--deal-rot)) scale(1)!important}
+}
+
 </style>
 </head>
 <body>
@@ -911,10 +1020,22 @@ body{background:var(--paper);color:var(--ink)}
 <section class="work" id="work">
  <div class="wrap">
   <div class="work-head reveal"><div><div class="eyebrow">02 / SELECTED PROJECTS</div><h2 aria-label="Here’s what we’ve created"><span class="work-type-line" data-text="Here’s what">Here’s what</span><br><span class="work-type-line work-type-accent" data-text="we’ve created.">we’ve created.</span></h2></div><p>Here are some websites our team has made. Tap any project to see the live website.</p></div>
-  <div class="project-list">
-   <a class="project reveal" href="https://sipster-bevarages.onrender.com/" target="_blank" rel="noopener"><span class="project-no">01 /</span><div><h3 class="project-name">Sipster<span class="project-visit"> ↗</span></h3><div class="project-type">BEVERAGE BRAND · WEBSITE</div></div><p class="project-summary">Beverage brand website · Product showcase</p><span class="project-symbol">↗</span></a>
-   <a class="project reveal" href="https://adrsk.com/" target="_blank" rel="noopener"><span class="project-no">02 /</span><div><h3 class="project-name">ADRSK<span class="project-visit"> ↗</span></h3><div class="project-type">DIGITAL MARKETING · WEBSITE</div></div><p class="project-summary">Immersive scroll effects · Motion-led sections · Interactive design</p><span class="project-symbol">↗</span></a>
-   <a class="project reveal" href="https://eventflow-6ymx.onrender.com/" target="_blank" rel="noopener"><span class="project-no">03 /</span><div><h3 class="project-name">EventFlow<span class="project-visit"> ↗</span></h3><div class="project-type">EVENT MANAGEMENT · PLATFORM</div></div><p class="project-summary">Event discovery · Digital event platform</p><span class="project-symbol">↗</span></a>
+  <div class="project-list" aria-label="Selected projects">
+   <a class="project" href="https://sipster-bevarages.onrender.com/" target="_blank" rel="noopener" aria-label="View Sipster live website">
+    <span class="project-top"><span>01 / TEAM PROJECT</span><b>↗</b></span>
+    <span class="project-main"><strong>Sipster</strong><small>BEVERAGE BRAND</small></span>
+    <span class="project-bottom">VIEW LIVE WEBSITE <b>↗</b></span>
+   </a>
+   <a class="project" href="https://adrsk.com/" target="_blank" rel="noopener" aria-label="View ADRSK live website">
+    <span class="project-top"><span>02 / TEAM PROJECT</span><b>↗</b></span>
+    <span class="project-main"><strong>ADRSK</strong><small>DIGITAL MARKETING</small></span>
+    <span class="project-bottom">VIEW LIVE WEBSITE <b>↗</b></span>
+   </a>
+   <a class="project" href="https://eventflow-6ymx.onrender.com/" target="_blank" rel="noopener" aria-label="View EventFlow live website">
+    <span class="project-top"><span>03 / TEAM PROJECT</span><b>↗</b></span>
+    <span class="project-main"><strong>EventFlow</strong><small>EVENT MANAGEMENT</small></span>
+    <span class="project-bottom">VIEW LIVE WEBSITE <b>↗</b></span>
+   </a>
   </div>
   <p class="project-note">A FEW THINGS OUR TEAM HAS BROUGHT TO LIFE.</p>
  </div>
@@ -961,15 +1082,18 @@ body{background:var(--paper);color:var(--ink)}
   const typeAndLift=()=>{
    if(workRevealPlayed)return;
    workRevealPlayed=true;
-   if(reduced){workSection.classList.add('work-reveal-complete');return;}
+   if(reduced){workSection.classList.add('work-reveal-complete','work-cards-dealt');return;}
    workLines.forEach(line=>line.textContent='');
    const strings=workLines.map(line=>line.dataset.text||'');
    let lineIndex=0,charIndex=0;
    const typeNext=()=>{
     if(lineIndex>=workLines.length){
      workSection.classList.add('work-highlight-pop');
-     setTimeout(()=>workSection.classList.remove('work-highlight-pop'),1250);
      workSection.classList.add('work-reveal-complete');
+     setTimeout(()=>{
+      workSection.classList.remove('work-highlight-pop');
+      workSection.classList.add('work-cards-dealt');
+     },850);
      return;
     }
     const line=workLines[lineIndex];
