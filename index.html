@@ -928,6 +928,23 @@ body{background:var(--paper);color:var(--ink)}
 #film-intro .film-scene{height:64svh!important;min-height:410px!important;max-height:590px!important;margin-bottom:21vh!important}
 @media(max-width:760px){#film-intro .film-scene{height:64svh!important;min-height:400px!important;max-height:500px!important;margin-bottom:18vh!important}}
 @media(prefers-reduced-motion:reduce){#film-intro .film-scene::before,#film-intro .film-scene::after{animation:none!important}}
+
+/* Final intro refinement: tighter desktop stack, consistent text alignment, headline-only typing. */
+@media(min-width:761px){
+ #film-intro .film-scenes{max-width:1120px!important;padding-bottom:2vh!important}
+ #film-intro .film-scene{height:56svh!important;min-height:390px!important;max-height:520px!important;margin-bottom:7vh!important;padding:clamp(34px,4.2vw,60px)!important;justify-content:center!important;align-items:flex-start!important;gap:clamp(10px,1.5vh,16px)!important}
+ #film-intro .film-kicker{align-self:flex-start!important;margin:0 0 4px!important}
+ #film-intro .film-headline{display:flex!important;flex-direction:column!important;align-items:flex-start!important;justify-items:start!important;gap:clamp(3px,.7vh,8px)!important;width:100%!important;max-width:900px!important;margin:0!important;text-align:left!important;font-size:clamp(48px,6.8vw,94px)!important;line-height:.98!important;letter-spacing:-.075em!important}
+ #film-intro .film-headline span,#film-intro .film-headline em{display:block!important;grid-column:auto!important;justify-self:start!important;width:auto!important;max-width:100%!important;text-align:left!important;white-space:normal!important}
+ #film-intro .film-scene p{max-width:520px!important;margin:8px 0 0!important;font-size:clamp(14px,1.25vw,17px)!important;line-height:1.5!important}
+ #film-intro .film-link,#film-intro .film-continue{align-self:flex-start!important}
+ #film-intro .film-scenes::before{top:4.7svh!important}
+ #film-intro .film-scenes::after{top:5svh!important}
+}
+#film-intro .film-kicker,#film-intro .film-scene p,#film-intro .film-link,#film-intro .film-continue{opacity:1!important;transform:none!important;transition:none!important}
+#film-intro .film-headline .film-char{display:inline-block!important;opacity:0;animation:filmCharacter .32s cubic-bezier(.16,1,.3,1) forwards;animation-delay:var(--char-delay,0ms)}
+@media(prefers-reduced-motion:reduce){#film-intro .film-headline .film-char{opacity:1!important;animation:none!important;transform:none!important}}
+
 </style>
 </head>
 <body>
@@ -1083,7 +1100,8 @@ if('IntersectionObserver' in window&&!window.matchMedia('(prefers-reduced-motion
  let manual=false, active=-1, timer=null;
  const wait=ms=>new Promise(resolve=>{timer=setTimeout(resolve,ms)});
  const prepare=card=>{
-   const targets=card.querySelectorAll('.film-kicker,.film-headline span,.film-headline em,.film-scene p,.film-link span,.film-continue');
+   /* Keep the small intro label static; type only the main sentence from its first character. */
+   const targets=card.querySelectorAll('.film-headline span,.film-headline em');
    let count=0;
    targets.forEach(el=>{
      if(el.dataset.typedReady)return;
