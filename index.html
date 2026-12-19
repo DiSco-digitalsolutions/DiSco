@@ -797,6 +797,31 @@ body{background:var(--paper);color:var(--ink)}
 @media(max-width:760px){#film-intro{min-height:100svh!important;max-height:100svh!important;padding:18px 20px 20px!important}#film-intro .film-top{font-size:8px!important}#film-intro .film-logo{font-size:25px!important}#film-intro .film-scenes{max-width:100%!important}#film-intro .film-headline{font-size:clamp(43px,11.2vw,76px)!important;line-height:.92!important;letter-spacing:-.075em!important}#film-intro .film-scene p{font-size:14px!important;max-width:88%!important}#film-intro .film-orb-a{width:175px!important;right:-14%!important;top:30%!important;opacity:.35!important}#film-intro .film-orb-b{right:5%!important;bottom:8%!important}#film-intro .film-bottom{font-size:8px!important}}
 @media(max-height:700px){#film-intro .film-headline{font-size:clamp(42px,8vw,88px)!important}#film-intro .film-scene{gap:10px!important}#film-intro .film-kicker{margin-bottom:2px!important}}
 @media(prefers-reduced-motion:reduce){#film-intro .film-scene,#film-intro .film-scene.is-active{transition:none!important;transform:none!important}}
+
+/* Editorial split-layout intro: staggered lines across the canvas, not a vertical stack. */
+#film-intro .film-scene{justify-content:center!important;gap:clamp(10px,2vh,20px)!important}
+#film-intro .film-headline{display:grid!important;grid-template-columns:1fr 1fr!important;grid-auto-rows:auto!important;align-items:center!important;column-gap:clamp(6px,2vw,28px)!important;row-gap:clamp(5px,1.2vh,14px)!important;width:100%!important;max-width:1120px!important;font-size:clamp(38px,8.4vw,112px)!important;line-height:.9!important;letter-spacing:-.082em!important}
+#film-intro .film-headline span,#film-intro .film-headline em{display:block!important;width:max-content!important;max-width:100%!important;white-space:normal!important}
+#film-intro .film-headline span:nth-child(1){grid-column:1/3!important;justify-self:start!important}
+#film-intro .film-headline span:nth-child(2){grid-column:2/3!important;justify-self:end!important;text-align:right!important}
+#film-intro .film-headline em{grid-column:1/3!important;justify-self:start!important}
+#film-intro .film-headline span,#film-intro .film-headline em{opacity:0;transform:translate3d(0,28px,0) rotate(-1deg);transition:opacity .75s ease,transform .95s cubic-bezier(.16,1,.3,1)}
+#film-intro .film-scene.is-active .film-headline span,#film-intro .film-scene.is-active .film-headline em{opacity:1;transform:translate3d(0,0,0) rotate(0)}
+#film-intro .film-scene.is-active .film-headline span:nth-child(1){transition-delay:.12s}
+#film-intro .film-scene.is-active .film-headline span:nth-child(2){transition-delay:.42s}
+#film-intro .film-scene.is-active .film-headline em{transition-delay:.72s}
+#film-intro .film-kicker,#film-intro .film-scene p,#film-intro .film-link,#film-intro .film-continue{opacity:0;transform:translateY(12px);transition:opacity .65s ease,transform .75s ease}
+#film-intro .film-scene.is-active .film-kicker{opacity:1;transform:none;transition-delay:.05s}
+#film-intro .film-scene.is-active p,#film-intro .film-scene.is-active .film-link,#film-intro .film-scene.is-active .film-continue{opacity:1;transform:none;transition-delay:1s}
+#film-intro .film-headline .film-outline{-webkit-text-stroke:1.4px #191817!important;color:transparent!important}
+@media(max-width:760px){
+ #film-intro .film-headline{font-size:clamp(34px,9.4vw,58px)!important;line-height:.94!important;column-gap:4px!important;row-gap:9px!important;letter-spacing:-.078em!important}
+ #film-intro .film-headline span:nth-child(1){grid-column:1/3!important}
+ #film-intro .film-headline span:nth-child(2){grid-column:2/3!important}
+ #film-intro .film-headline em{grid-column:1/3!important}
+ #film-intro .film-scene p{margin-top:10px!important;max-width:90%!important}
+}
+@media(prefers-reduced-motion:reduce){#film-intro .film-headline span,#film-intro .film-headline em,#film-intro .film-kicker,#film-intro .film-scene p,#film-intro .film-link,#film-intro .film-continue{opacity:1!important;transform:none!important;transition:none!important}}
 </style>
 </head>
 <body>
