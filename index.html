@@ -1068,6 +1068,68 @@ body{background:var(--paper);color:var(--ink)}
 }
 @media(prefers-reduced-motion:reduce){.work-cards-dealt .project{animation:none!important;opacity:1!important}}
 
+
+/* PROJECT DECK — VIAJE-inspired festival-poster energy, adapted for DiSco */
+.work{background:radial-gradient(ellipse at 18% 12%,#ff5f8f 0%,transparent 34%),radial-gradient(ellipse at 88% 78%,#ff7a35 0%,transparent 38%),linear-gradient(135deg,#7428e8 0%,#a52cff 48%,#e53bca 100%)!important}
+.work:before{color:#ffffff0b!important}
+.work-head h2{font-family:"Space Grotesk",sans-serif!important;font-weight:800!important;letter-spacing:-.09em!important}
+.work-head h2 span{color:#d9ff62!important;text-shadow:0 2px 0 #52218a,0 0 15px #d9ff6280,0 0 34px #d9ff6244!important}
+.work-head p{color:#fff0ff!important}
+.project{
+ border:2px solid #251338!important;
+ border-radius:25px 12px 25px 12px!important;
+ color:#21132e!important;
+ box-shadow:7px 9px 0 #241137,0 24px 42px #260b4b66,inset 0 1px 0 #ffffffb8!important;
+}
+.project:nth-child(1){
+ background:radial-gradient(circle at 82% 18%,#fff5a5 0 12%,transparent 13%),linear-gradient(145deg,#ffb347 0%,#ff6d59 54%,#ff4d9d 100%)!important;
+ --project:#fff16a!important;
+}
+.project:nth-child(2){
+ background:radial-gradient(circle at 84% 17%,#ffffffa8 0 10%,transparent 11%),linear-gradient(145deg,#d9ff62 0%,#8ef0a2 52%,#4ce6d2 100%)!important;
+ --project:#4b2a85!important;
+}
+.project:nth-child(3){
+ background:radial-gradient(circle at 82% 16%,#fff4ffb8 0 11%,transparent 12%),linear-gradient(145deg,#75eaff 0%,#8e8bff 52%,#e477e8 100%)!important;
+ --project:#fff36a!important;
+}
+.project:before{
+ inset:0!important;border-radius:inherit!important;
+ background:linear-gradient(135deg,#ffffff80,transparent 42%,#25133820)!important;
+ opacity:.0!important;transform:scaleY(1)!important;
+}
+.project:hover:before{opacity:.5!important;transform:scaleY(1)!important}
+.project-top,.project-top b{color:#241334!important}
+.project-top{font-weight:700!important}
+.project-top b{font-size:27px!important;color:#241334!important}
+.project-main strong{
+ color:#241334!important;font-family:"Space Grotesk",sans-serif!important;
+ font-weight:900!important;letter-spacing:-.09em!important;
+ text-shadow:0 2px 0 #ffffff55!important;
+}
+.project-main small{color:#241334!important;font-weight:800!important;opacity:.78!important}
+.project-bottom{color:#241334!important;border-top:1.5px solid #24133499!important;font-weight:800!important}
+.project-bottom b{color:#241334!important}
+.project:hover,.project.reveal.is-visible:hover{
+ color:#241334!important;
+ box-shadow:9px 12px 0 #241137,0 34px 55px #21083f88,0 0 24px #ffffff55!important;
+}
+.project-list:before,.project-list:after{
+ border:2px solid #241338!important;
+ box-shadow:7px 9px 0 #241137,0 25px 45px #21083f77!important;
+ background:linear-gradient(145deg,#ffb347,#ff4d9d)!important;
+}
+.project-list:after{background:linear-gradient(145deg,#75eaff,#9c68ff)!important}
+.project-note{color:#fff!important;letter-spacing:.12em!important}
+@media(max-width:760px){
+ .project{border-width:1.5px!important;border-radius:16px 8px 16px 8px!important;box-shadow:4px 6px 0 #241137,0 15px 24px #21083f77!important}
+ .project-top,.project-top b{color:#241334!important}
+ .project-main strong{font-size:clamp(16px,4.9vw,24px)!important}
+ .project-bottom{border-top-width:1px!important}
+ .project:hover,.project.reveal.is-visible:hover{box-shadow:5px 8px 0 #241137,0 22px 32px #21083f88!important}
+}
+@media(prefers-reduced-motion:reduce){.project:after{display:none}}
+
 </style>
 </head>
 <body>
