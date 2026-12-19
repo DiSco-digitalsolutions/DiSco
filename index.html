@@ -635,6 +635,76 @@ body{background:var(--paper);color:var(--ink)}
  .film-stage{height:clamp(440px,68svh,540px);min-height:440px}
  .film-copy{width:100%}
 }
+
+/* WHAT WE DO — suspended service cards */
+.services-grid{
+ display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,205px);
+ gap:20px 22px;position:relative;align-items:start;padding:8px 0 22px;
+}
+.service-card,.service-card:nth-child(1){
+ grid-column:auto;min-height:188px;height:188px;padding:19px 20px;
+ transform:none;opacity:1;cursor:pointer;overflow:visible;
+ transition:transform .48s var(--ease),opacity .4s,filter .4s,box-shadow .4s;
+}
+.service-card:nth-child(1){grid-column:3;grid-row:1;min-height:188px;margin-top:30px}
+.service-card:nth-child(2){grid-column:1;grid-row:1;margin-top:68px}
+.service-card:nth-child(3){grid-column:2;grid-row:1;margin-top:4px}
+.service-card:nth-child(4){grid-column:1;grid-row:2;margin-top:-14px}
+.service-card:nth-child(5){grid-column:3;grid-row:2;margin-top:8px}
+.service-card:nth-child(6){grid-column:2;grid-row:2;margin-top:-24px}
+.service-card:before{
+ content:"";position:absolute;left:50%;bottom:100%;height:var(--hang,38px);width:1px;
+ background:linear-gradient(to top,#ffffffb8,#ffffff25);transform:translateX(-50%);
+ pointer-events:none;
+}
+.service-card:nth-child(1){--hang:48px}.service-card:nth-child(2){--hang:80px}
+.service-card:nth-child(3){--hang:26px}.service-card:nth-child(4){--hang:32px}
+.service-card:nth-child(5){--hang:54px}.service-card:nth-child(6){--hang:22px}
+.service-card:after{content:"";position:absolute;left:calc(50% - 3px);top:-5px;width:6px;height:6px;border-radius:50%;background:#fff9;pointer-events:none}
+.service-card-content{max-width:100%}
+.service-card h3{font-size:clamp(23px,2.35vw,34px);margin:11px 0 7px}
+.service-card p{font-size:11px;line-height:1.45;max-width:100%}
+.service-card-top{font-size:8px}
+.service-tags{gap:5px;margin-top:9px}
+.service-tags span{font-size:7px;padding:5px 7px}
+.service-object{display:none!important}
+.services-grid.has-selection .service-card:not(.is-picked){transform:scale(.91) translateY(5px);opacity:.62;filter:saturate(.72)}
+.services-grid .service-card.is-picked{z-index:8;transform:translateY(-8px) scale(1.075);box-shadow:0 25px 45px #09051d55}
+.services-grid .service-card.is-picked .service-card-content{max-width:100%}
+@media(max-width:760px){
+ .services{padding:88px 0 90px}
+ .services-head{grid-template-columns:1fr;gap:16px;margin-bottom:24px}
+ .services-head h2{font-size:clamp(49px,12vw,72px);margin-top:10px}
+ .services-intro{font-size:12px;line-height:1.5;max-width:100%}
+ .services-grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(3,148px);gap:16px 12px;padding:34px 0 18px}
+ .service-card,.service-card:nth-child(1){
+  grid-column:auto;grid-row:auto;height:148px;min-height:148px;padding:12px 11px;border-radius:11px;
+ }
+ .service-card:nth-child(1){grid-column:2;grid-row:1;margin-top:14px}
+ .service-card:nth-child(2){grid-column:1;grid-row:1;margin-top:42px}
+ .service-card:nth-child(3){grid-column:2;grid-row:2;margin-top:0}
+ .service-card:nth-child(4){grid-column:1;grid-row:2;margin-top:20px}
+ .service-card:nth-child(5){grid-column:2;grid-row:3;margin-top:8px}
+ .service-card:nth-child(6){grid-column:1;grid-row:3;margin-top:-8px}
+ .service-card:before{height:var(--hang,22px)}
+ .service-card:nth-child(1){--hang:28px}.service-card:nth-child(2){--hang:48px}
+ .service-card:nth-child(3){--hang:18px}.service-card:nth-child(4){--hang:34px}
+ .service-card:nth-child(5){--hang:25px}.service-card:nth-child(6){--hang:14px}
+ .service-card-top{font-size:6px;gap:4px}
+ .service-index{width:21px;height:21px;font-size:8px;flex:0 0 21px}
+ .service-card h3{font-size:clamp(16px,4.4vw,22px);line-height:.98;letter-spacing:-.065em;margin:8px 0 5px}
+ .service-card p{font-size:8px;line-height:1.32}
+ .service-tags{display:none}
+ .services-grid.has-selection .service-card:not(.is-picked){transform:scale(.94);opacity:.48}
+ .services-grid .service-card.is-picked{transform:translateY(-5px) scale(1.055)}
+ .services-foot{margin-top:14px;padding-top:14px;font-size:8px}
+}
+@media(max-width:370px){
+ .service-card h3{font-size:15px}
+ .service-card p{font-size:7.5px}
+ .service-card-top{letter-spacing:.04em}
+}
+
 </style>
 </head>
 <body>
@@ -821,6 +891,19 @@ body{background:var(--paper);color:var(--ink)}
  intro.addEventListener('pointerup',e=>{if(!dragging)return;dragging=false;intro.querySelector('.film-stage').classList.remove('is-dragging');const dx=pointerStart-e.clientX,dy=pointerY-e.clientY;if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(dy)){stopAuto();if(dx>0)next(true);else previous(true);manual=false;if(timer)clearTimeout(timer);timer=setTimeout(()=>{if(!finished){next();if(active<cards.length-1)schedule()}},5200)}});
  intro.addEventListener('pointercancel',()=>{dragging=false;intro.querySelector('.film-stage').classList.remove('is-dragging')});
  document.addEventListener('keydown',e=>{if(document.activeElement&&['INPUT','TEXTAREA'].includes(document.activeElement.tagName))return;if(e.key==='ArrowDown'&&window.scrollY<intro.offsetHeight){if(active<cards.length-1){stopAuto();next()}}if(e.key==='ArrowUp'&&window.scrollY<intro.offsetHeight&&active>0){stopAuto();previous()}});
+ // Select a hanging service card: it comes forward while the others recede.
+ const serviceGrid=document.querySelector('.services-grid');
+ serviceGrid.querySelectorAll('.service-card').forEach(card=>{
+  card.setAttribute('tabindex','0');card.setAttribute('role','button');card.setAttribute('aria-pressed','false');
+  const choose=()=>{
+   const wasPicked=card.classList.contains('is-picked');
+   serviceGrid.querySelectorAll('.service-card').forEach(item=>{item.classList.remove('is-picked');item.setAttribute('aria-pressed','false')});
+   if(!wasPicked){card.classList.add('is-picked');card.setAttribute('aria-pressed','true');serviceGrid.classList.add('has-selection')}
+   else serviceGrid.classList.remove('has-selection');
+  };
+  card.addEventListener('click',choose);
+  card.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();choose()}});
+ });
  // Contact selector modal
  const overlay=document.getElementById('talk-options'),close=overlay.querySelector('.talk-close');
  function openTalk(e){e.preventDefault();overlay.classList.add('is-open');overlay.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';close.focus()}
@@ -832,57 +915,3 @@ body{background:var(--paper);color:var(--ink)}
 </script>
 </body>
 </html>
-
-
-/* Mobile What We Do: horizontal swipe deck instead of a long vertical stack */
-@media(max-width:760px){
- .services-grid{
-  display:flex;
-  gap:13px;
-  overflow-x:auto;
-  overflow-y:visible;
-  padding:8px 19px 24px 2px;
-  margin-right:-19px;
-  scroll-snap-type:x mandatory;
-  scroll-padding-left:2px;
-  -webkit-overflow-scrolling:touch;
-  scrollbar-width:none;
-  perspective:none;
- }
- .services-grid::-webkit-scrollbar{display:none}
- .service-card,.service-card:nth-child(1){
-  flex:0 0 min(84%,340px);
-  width:min(84%,340px);
-  min-height:326px;
-  grid-column:auto;
-  padding:24px 22px;
-  scroll-snap-align:start;
-  scroll-snap-stop:always;
-  transform:translateY(0) rotateX(0) rotateZ(0);
-  opacity:1;
- }
- .service-card:nth-child(1){min-height:326px}
- .service-card-content{max-width:78%}
- .service-card h3{font-size:clamp(34px,8.8vw,44px);line-height:.98}
- .service-card p{font-size:12px;line-height:1.55;max-width:245px}
- .service-card-top{font-size:8px}
- .service-object{width:112px;height:112px;right:0;top:31%;opacity:.72}
- .service-card:nth-child(1) .service-object{width:125px;height:125px;right:0;top:29%}
- .service-card:after{inset:8px}
- .services-grid:after{
-  content:"SWIPE TO EXPLORE  →";
-  flex:0 0 100%;
-  width:100%;
-  order:99;
-  color:#fff8ef99;
-  font:9px var(--mono);
-  letter-spacing:.16em;
-  padding:1px 0 0 2px;
- }
-}
-@media(max-width:390px){
- .service-card,.service-card:nth-child(1){flex-basis:88%;width:88%;min-height:340px}
- .service-card:nth-child(1){min-height:340px}
- .service-card-content{max-width:82%}
- .service-object{opacity:.58}
-}
