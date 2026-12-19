@@ -1372,6 +1372,43 @@ body{background:var(--paper);color:var(--ink)}
 }
 @media(prefers-reduced-motion:reduce){.project.project-entered{animation:none!important;opacity:1!important;box-shadow:0 0 0 1px #d9ff6250,0 5px 0 #21172d!important}}
 
+
+/* Matte violet background; palette-led project cards with lime edge and long reveal */
+.work{background:#9b7af4!important;background-image:none!important;color:#21172d!important}
+.project{border:1.5px solid #d9ff62!important;box-shadow:0 0 0 1px #d9ff6230,0 5px 0 #21172d!important}
+.project:nth-child(1){background:#f8f5ed!important}
+.project:nth-child(2){background:#ffb65c!important}
+.project:nth-child(3){background:#d9f36a!important}
+.project:before{background:#d9ff62!important}
+.project:nth-child(2):before,.project:nth-child(3):before{background:#d9ff62!important}
+.project.project-entered{
+ animation:projectLimePop 1.55s cubic-bezier(.18,.82,.2,1) both,projectGentleFloat 4.8s ease-in-out 1.55s infinite!important;
+}
+@keyframes projectLimePop{
+ 0%{opacity:0;transform:translate3d(0,65px,-60px) scale(.93);border-color:#d9ff6200;box-shadow:0 0 0 0 #d9ff6200,0 0 0 #21172d}
+ 42%{opacity:1;transform:translate3d(0,-9px,24px) scale(1.025);border-color:#d9ff62;box-shadow:0 0 0 2px #d9ff62,0 0 27px #d9ff62,0 7px 0 #21172d}
+ 68%{transform:translate3d(0,3px,0) scale(.995);box-shadow:0 0 0 1px #d9ff62,0 0 13px #d9ff6299,0 5px 0 #21172d}
+ 100%{opacity:1;transform:translate3d(0,0,0) scale(1);border-color:#d9ff62;box-shadow:0 0 0 1px #d9ff6250,0 0 8px #d9ff6266,0 5px 0 #21172d}
+}
+@keyframes projectGentleFloat{
+ 0%,100%{transform:translate3d(0,0,0)}
+ 50%{transform:translate3d(0,-5px,0)}
+}
+.project:hover,.project.reveal.is-visible:hover{
+ background:#f8f5ed!important;
+ box-shadow:0 0 0 2px #d9ff62,0 0 19px #d9ff6288,0 7px 0 #21172d!important;
+ transform:translateY(-4px)!important;
+ animation-play-state:paused!important;
+}
+.project:nth-child(2):hover{background:#ffb65c!important}
+.project:nth-child(3):hover{background:#d9f36a!important}
+@media(max-width:760px){
+ .project.project-entered{animation:projectLimePop 1.55s cubic-bezier(.18,.82,.2,1) both,projectGentleFloat 4.8s ease-in-out 1.55s infinite!important}
+}
+@media(prefers-reduced-motion:reduce){
+ .project.project-entered{animation:none!important;opacity:1!important;box-shadow:0 0 0 1px #d9ff6250,0 5px 0 #21172d!important}
+}
+
 </style>
 </head>
 <body>
