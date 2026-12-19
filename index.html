@@ -1409,6 +1409,26 @@ body{background:var(--paper);color:var(--ink)}
  .project.project-entered{animation:none!important;opacity:1!important;box-shadow:0 0 0 1px #d9ff6250,0 5px 0 #21172d!important}
 }
 
+
+/* Remove decorative logo marks and symbolic service/contact objects */
+.logo-mark{display:none!important}
+.contact-orbit,.contact-orbit:before,.contact-orbit:after{display:none!important;content:none!important}
+.service-index,.service-object{display:none!important}
+.service-card-top{display:flex!important;justify-content:flex-start!important;gap:0!important}
+.service-card-top .service-index{display:none!important}
+/* Selected project strips should span the full desktop content width */
+@media(min-width:761px){
+ .work .wrap{width:min(1440px,calc(100% - 72px))!important;max-width:1440px!important}
+ .project-list{width:100%!important;max-width:none!important;margin-left:0!important;margin-right:0!important}
+ .project{width:100%!important;min-height:142px!important;height:142px!important;padding-left:34px!important;padding-right:34px!important;grid-template-columns:90px minmax(0,1fr) 190px 52px!important}
+ .project:hover{padding-left:44px!important;padding-right:44px!important}
+}
+@media(max-width:760px){
+ .contact-orbit,.contact-orbit:before,.contact-orbit:after{display:none!important}
+ .logo-mark{display:none!important}
+ .service-index,.service-object{display:none!important}
+}
+
 </style>
 </head>
 <body>
