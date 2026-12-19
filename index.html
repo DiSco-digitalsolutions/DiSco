@@ -55,6 +55,7 @@ button{font:inherit}
 .film-scene.is-later{z-index:3;opacity:.52;transform:translate3d(5%,9%,-180px) rotateY(-12deg) rotateZ(2deg) scale(.87);filter:saturate(.75)}
 .film-scene.is-far{z-index:2;opacity:.12;transform:translate3d(8%,12%,-270px) rotateY(-17deg) rotateZ(3deg) scale(.8)}
 .film-scene.is-passed{z-index:1;opacity:0;transform:translate3d(-28%,-18%,-300px) rotateY(20deg) rotateZ(-11deg) scale(.76);pointer-events:none}
+ .film-scene.is-entering-from-right{z-index:6;opacity:.98;transform:translate3d(28%,0,-85px) rotateY(-18deg) rotateZ(3deg) scale(.92);filter:saturate(.9)}
 .film-kicker{grid-column:1/-1;align-self:start;position:relative;z-index:2;font:10px var(--mono);letter-spacing:.15em;text-transform:uppercase;display:flex;align-items:center;gap:10px}
 .film-kicker:before{content:"";width:22px;height:1px;background:currentColor;opacity:.65}
 .film-copy{align-self:center;position:relative;z-index:2;max-width:780px}
@@ -622,7 +623,7 @@ body{background:var(--paper);color:var(--ink)}
 @media(min-width:761px){
  .film-intro{min-height:0;padding:22px 0 14px;justify-content:center}
  .film-topline{margin-bottom:10px}
- .film-stage{height:clamp(370px,55vh,490px)}
+ .film-stage{height:clamp(370px,55vh,490px);margin-top:18px}
  .film-bottom{margin-top:10px}
  .film-copy{width:78%;transform:translateY(-10px)}
  .film-headline em{margin-top:-.025em}
@@ -731,9 +732,9 @@ body{background:var(--paper);color:var(--ink)}
  <div class="wrap">
   <div class="work-head reveal"><div><div class="eyebrow">03 / SELECTED PROJECTS</div><h2>Good work.<br><span>Out in the world.</span></h2></div><p>Here are some websites our team has made. Tap any project to see the live website.</p></div>
   <div class="project-list">
-   <a class="project reveal" href="https://sipster-bevarages.onrender.com/" target="_blank" rel="noopener"><span class="project-no">01 /</span><div><h3 class="project-name">Sipster<span class="project-visit"> ↗</span></h3><div class="project-type">BEVERAGE BRAND · WEBSITE</div></div><p class="project-summary">Beverage brand website · Product showcase</p><div class="project-art"><div class="art-can"></div></div><span class="project-symbol">↗</span></a>
-   <a class="project reveal" href="https://adrsk.com/" target="_blank" rel="noopener"><span class="project-no">02 /</span><div><h3 class="project-name">ADRSK<span class="project-visit"> ↗</span></h3><div class="project-type">DIGITAL MARKETING · WEBSITE</div></div><p class="project-summary">Immersive scroll effects · Motion-led sections · Interactive design</p><div class="project-art"><div class="art-petal"></div></div><span class="project-symbol">↗</span></a>
-   <a class="project reveal" href="https://eventflow-6ymx.onrender.com/" target="_blank" rel="noopener"><span class="project-no">03 /</span><div><h3 class="project-name">EventFlow<span class="project-visit"> ↗</span></h3><div class="project-type">EVENT MANAGEMENT · PLATFORM</div></div><p class="project-summary">Event discovery · Digital event platform</p><div class="project-art"><div class="art-ticket"></div></div><span class="project-symbol">↗</span></a>
+   <a class="project reveal" href="https://sipster-bevarages.onrender.com/" target="_blank" rel="noopener"><span class="project-no">01 /</span><div><h3 class="project-name">Sipster<span class="project-visit"> ↗</span></h3><div class="project-type">BEVERAGE BRAND · WEBSITE</div></div><p class="project-summary">Beverage brand website · Product showcase</p><span class="project-symbol">↗</span></a>
+   <a class="project reveal" href="https://adrsk.com/" target="_blank" rel="noopener"><span class="project-no">02 /</span><div><h3 class="project-name">ADRSK<span class="project-visit"> ↗</span></h3><div class="project-type">DIGITAL MARKETING · WEBSITE</div></div><p class="project-summary">Immersive scroll effects · Motion-led sections · Interactive design</p><span class="project-symbol">↗</span></a>
+   <a class="project reveal" href="https://eventflow-6ymx.onrender.com/" target="_blank" rel="noopener"><span class="project-no">03 /</span><div><h3 class="project-name">EventFlow<span class="project-visit"> ↗</span></h3><div class="project-type">EVENT MANAGEMENT · PLATFORM</div></div><p class="project-summary">Event discovery · Digital event platform</p><span class="project-symbol">↗</span></a>
   </div>
   <p class="project-note">A FEW THINGS OUR TEAM HAS BROUGHT TO LIFE.</p>
  </div>
@@ -770,7 +771,7 @@ body{background:var(--paper);color:var(--ink)}
  const serviceSection=document.querySelector('.services');serviceObserver.observe(serviceSection);
  // The four fully-written intro cards move as a 3D deck; wheel/touch can take control.
  const intro=document.getElementById('film-intro'),cards=[...document.querySelectorAll('.film-scene')],count=document.getElementById('deck-current'),bars=[...document.querySelectorAll('#deck-progress i')];
- let active=0,timer=null,manual=false,finished=false,wheelLock=false,touchY=0;
+ let active=0,timer=null,manual=false,finished=false,wheelLock=false,touchY=0,wrapFromRight=false;
  function paint(){
   cards.forEach((card,i)=>{
    card.classList.remove('is-active','is-next','is-later','is-far','is-passed');
@@ -789,7 +790,7 @@ body{background:var(--paper);color:var(--ink)}
  }
  function next(wrap=false){
   if(active<cards.length-1){active++;paint();if(active===cards.length-1&&!wrap){if(timer)clearTimeout(timer);timer=setTimeout(finishIntro,3600)}}
-  else if(wrap){active=0;finished=false;paint()}
+  else if(wrap){active=0;finished=false;wrapFromRight=true;paint();requestAnimationFrame(()=>{wrapFromRight=false;paint()})}
   else finishIntro();
  }
  function previous(wrap=false){if(active>0){active--;paint()}else if(wrap){active=cards.length-1;finished=false;paint()}}
