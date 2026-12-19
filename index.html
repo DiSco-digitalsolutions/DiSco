@@ -103,6 +103,8 @@ button{font:inherit}
 /* SERVICES — the first full section after the deck */
 .services{position:relative;background:var(--plum);color:#fffaf2;padding:120px 0 128px;overflow:hidden;isolation:isolate;clip-path:inset(5% 2% 5% 2% round 30px);transition:clip-path 1.15s var(--ease)}
 .services.is-visible{clip-path:inset(0 0 0 0 round 0)}
+ /* Keep the first section reveal clean during the intro auto-scroll. */
+ .services{clip-path:inset(0 0 0 0 round 0)!important;transition:none!important}
 .services:before{content:"";position:absolute;width:420px;height:420px;right:-170px;top:-140px;border:1px solid #ffffff28;border-radius:47% 53% 60% 40%;transform:rotate(25deg);z-index:-1}
 .services:after{content:"✳";position:absolute;right:7%;bottom:-.24em;font:400 clamp(180px,30vw,390px)/1 var(--display);color:#ffffff08;transform:rotate(-15deg);z-index:-1;pointer-events:none}
 .services-wrap{position:relative;z-index:1}
@@ -724,13 +726,13 @@ body{background:var(--paper);color:var(--ink)}
 <div class="ticker" aria-label="DiSco capabilities"><div class="ticker-track"><span>WEB DEVELOPMENT <b>✳</b></span><span>CREATIVE DESIGN <b>✳</b></span><span>AI SOLUTIONS <b>✳</b></span><span>DIGITAL EXPERIENCES <b>✳</b></span><span>WEB DEVELOPMENT <b>✳</b></span><span>CREATIVE DESIGN <b>✳</b></span><span>AI SOLUTIONS <b>✳</b></span><span>DIGITAL EXPERIENCES <b>✳</b></span></div></div>
 <section class="about" id="about">
  <div class="wrap">
-  <div class="about-head reveal"><div><div class="eyebrow">02 / A LITTLE ABOUT US</div><h2>Not just online.<br><span>Unforgettable.</span></h2></div><p>Good design gets attention. A great digital experience makes people stay, explore and take action.</p></div>
+  <div class="about-head reveal"><div><div class="eyebrow">03 / A LITTLE ABOUT US</div><h2>Not just online.<br><span>Unforgettable.</span></h2></div><p>Good design gets attention. A great digital experience makes people stay, explore and take action.</p></div>
   <div class="about-grid reveal"><div class="about-statement">We make your ideas <em>impossible to scroll past.</em></div><div class="about-detail"><div class="eyebrow">THE DiSco WAY</div>DiSco brings businesses and the right creative and technical talent together. From the first idea to the final experience, we coordinate the process so you can focus on moving your business forward.<br><span class="about-note"><i></i> We turn ideas into digital experiences.</span></div></div>
  </div>
 </section>
 <section class="work" id="work">
  <div class="wrap">
-  <div class="work-head reveal"><div><div class="eyebrow">03 / SELECTED PROJECTS</div><h2>Good work.<br><span>Out in the world.</span></h2></div><p>Here are some websites our team has made. Tap any project to see the live website.</p></div>
+  <div class="work-head reveal"><div><div class="eyebrow">02 / SELECTED PROJECTS</div><h2>Good work.<br><span>Out in the world.</span></h2></div><p>Here are some websites our team has made. Tap any project to see the live website.</p></div>
   <div class="project-list">
    <a class="project reveal" href="https://sipster-bevarages.onrender.com/" target="_blank" rel="noopener"><span class="project-no">01 /</span><div><h3 class="project-name">Sipster<span class="project-visit"> ↗</span></h3><div class="project-type">BEVERAGE BRAND · WEBSITE</div></div><p class="project-summary">Beverage brand website · Product showcase</p><span class="project-symbol">↗</span></a>
    <a class="project reveal" href="https://adrsk.com/" target="_blank" rel="noopener"><span class="project-no">02 /</span><div><h3 class="project-name">ADRSK<span class="project-visit"> ↗</span></h3><div class="project-type">DIGITAL MARKETING · WEBSITE</div></div><p class="project-summary">Immersive scroll effects · Motion-led sections · Interactive design</p><span class="project-symbol">↗</span></a>
@@ -786,7 +788,7 @@ body{background:var(--paper);color:var(--ink)}
  function stopAuto(){manual=true;if(timer){clearTimeout(timer);timer=null}}
  function finishIntro(){
   if(finished)return;finished=true;if(timer)clearTimeout(timer);
-  if(!manual&&!reduced){setTimeout(()=>{const target=document.getElementById('services');if(target)window.scrollTo({top:window.scrollY+target.getBoundingClientRect().top-8,behavior:'smooth'})},700)}
+  if(!manual&&!reduced){setTimeout(()=>{const target=document.getElementById('services');if(target){target.classList.add('is-visible');requestAnimationFrame(()=>requestAnimationFrame(()=>target.scrollIntoView({behavior:'smooth',block:'start'}))) }},350)}
  }
  function next(wrap=false){
   if(active<cards.length-1){active++;paint();if(active===cards.length-1&&!wrap){if(timer)clearTimeout(timer);timer=setTimeout(finishIntro,3600)}}
