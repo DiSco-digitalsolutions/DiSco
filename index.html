@@ -648,9 +648,9 @@ body{background:var(--paper);color:var(--ink)}
 <section class="film-intro" id="film-intro" aria-label="DiSco introduction">
  <div class="film-topline"><span class="eyebrow"><i class="live-dot"></i> A LITTLE INTRODUCTION</span><span class="film-top-note">DiSco / IDEAS IN MOTION</span></div>
  <div class="film-stage" id="film-stage">
-  <article class="film-scene scene-one is-active" aria-label="Every business has something worth sharing">
+  <article class="film-scene scene-one is-active" aria-label="Every business is worth sharing">
    <span class="film-kicker">YOUR STORY, IN ONE PLACE</span>
-   <div class="film-copy"><h1 class="film-headline"><span>Every business.</span><em>Something worth sharing.</em></h1></div>
+   <div class="film-copy"><h1 class="film-headline"><span>Every business</span><em>is worth sharing.</em></h1></div>
    <p class="film-support">But explaining it all, every single time, isn’t easy.</p>
    <div class="card-art" aria-hidden="true"></div>
   </article>
@@ -774,8 +774,8 @@ body{background:var(--paper);color:var(--ink)}
  let active=0,timer=null,manual=false,finished=false,wheelLock=false,touchY=0,wrapFromRight=false;
  function paint(){
   cards.forEach((card,i)=>{
-   card.classList.remove('is-active','is-next','is-later','is-far','is-passed');
-   if(i===active)card.classList.add('is-active');
+   card.classList.remove('is-active','is-next','is-later','is-far','is-passed','is-entering-from-right');
+   if(i===active){card.classList.add('is-active');if(wrapFromRight&&i===0)card.classList.add('is-entering-from-right');}
    else if(i===active+1)card.classList.add('is-next');
    else if(i===active+2)card.classList.add('is-later');
    else if(i>active+2)card.classList.add('is-far');
