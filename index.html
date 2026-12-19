@@ -1008,6 +1008,54 @@ header.topbar{position:relative!important;z-index:20!important}
  #film-intro .film-scenes::before,#film-intro .film-scenes::after{transform:none!important}
 }
 
+
+/* FINAL: genuine scroll-driven overlapping stack; never reveal copy character by character. */
+#film-intro .film-scenes{position:relative!important;display:block!important;overflow:visible!important;isolation:isolate!important;padding:2vh 0 8vh!important}
+#film-intro .film-scene{
+ position:sticky!important;inset:auto!important;top:6svh!important;
+ height:60svh!important;min-height:390px!important;max-height:560px!important;
+ margin:0 auto 38vh!important;overflow:hidden!important;
+ opacity:1!important;visibility:visible!important;pointer-events:auto!important;
+ transform-style:preserve-3d!important;backface-visibility:hidden!important;
+}
+#film-intro .film-scene:nth-child(1){z-index:1!important}
+#film-intro .film-scene:nth-child(2){z-index:2!important;top:7svh!important}
+#film-intro .film-scene:nth-child(3){z-index:3!important;top:8svh!important}
+#film-intro .film-scene:nth-child(4){z-index:4!important;top:9svh!important}
+#film-intro .film-scene .film-kicker,
+#film-intro .film-scene .film-headline,
+#film-intro .film-scene .film-headline span,
+#film-intro .film-scene .film-headline em,
+#film-intro .film-scene .film-headline .film-char,
+#film-intro .film-scene p,
+#film-intro .film-scene .film-link,
+#film-intro .film-scene .film-continue{
+ opacity:1!important;visibility:visible!important;clip-path:none!important;
+ animation:none!important;transition:none!important;transform:none!important;
+}
+#film-intro .film-scenes::before,#film-intro .film-scenes::after{
+ position:sticky!important;display:block!important;height:9px!important;
+ z-index:10!important;pointer-events:none!important;
+ transform:translateY(calc(var(--stack-progress,0)*-30px)) scaleX(calc(1 - var(--stack-progress,0)*.12))!important;
+}
+#film-intro .film-scenes::before{top:4.5svh!important;margin:0 auto -2px!important;width:96%!important}
+#film-intro .film-scenes::after{top:4.8svh!important;margin:0 auto -9px!important;width:91%!important}
+@media(max-width:760px){
+ #film-intro{padding:12px 10px 6vh!important}
+ #film-intro .film-scenes{padding-top:1vh!important}
+ #film-intro .film-scene{height:57svh!important;min-height:350px!important;max-height:460px!important;margin-bottom:32vh!important;padding:20px 17px!important;border-radius:19px!important}
+ #film-intro .film-scene:nth-child(1){top:4svh!important}
+ #film-intro .film-scene:nth-child(2){top:5.5svh!important}
+ #film-intro .film-scene:nth-child(3){top:7svh!important}
+ #film-intro .film-scene:nth-child(4){top:8.5svh!important}
+ #film-intro .film-headline{font-size:clamp(31px,8.2vw,53px)!important;line-height:.96!important}
+ #film-intro .film-scene p{font-size:13px!important;max-width:94%!important}
+}
+@media(prefers-reduced-motion:reduce){
+ #film-intro .film-scene{transform:none!important;filter:none!important}
+ #film-intro .film-scenes::before,#film-intro .film-scenes::after{transform:none!important}
+}
+
 </style>
 </head>
 <body>
@@ -1163,12 +1211,12 @@ if('IntersectionObserver' in window&&!window.matchMedia('(prefers-reduced-motion
    let stackProgress=0;
    cards.forEach((card,i)=>{
      const rect=card.getBoundingClientRect();
-     const progress=Math.max(0,Math.min(1,(110-rect.top)/(vh*.62)));
+     const stickyTop=(parseFloat(getComputedStyle(card).top)||0);
+     const progress=Math.max(0,Math.min(1,(stickyTop+vh*.42-rect.top)/(vh*.42)));
      if(i===0)stackProgress=progress;
      card.style.setProperty('--deck-progress',progress.toFixed(3));
-     card.style.transform='perspective(1400px) translate3d(0,'+(-progress*18)+'px,'+(-progress*125)+'px) rotateX('+(progress*4)+'deg) scale('+(1-progress*.055)+')';
-     card.style.filter='brightness('+(1-progress*.14)+')';
-     card.style.zIndex=String(i+1);
+     card.style.transform='perspective(1500px) translate3d(0,'+(-progress*16)+'px,'+(-progress*150)+'px) rotateX('+(progress*5)+'deg) scale('+(1-progress*.06)+')';
+     card.style.filter='brightness('+(1-progress*.16)+')';
    });
    intro.querySelector('.film-scenes').style.setProperty('--stack-progress',stackProgress.toFixed(3));
  };
