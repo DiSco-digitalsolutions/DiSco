@@ -928,6 +928,59 @@ body{background:var(--paper);color:var(--ink)}
  .project{opacity:1;transform:translate(-50%,-50%) translate3d(var(--deal-x),var(--deal-y),0) rotateY(var(--deal-yaw)) rotateZ(var(--deal-rot)) scale(1)!important}
 }
 
+
+/* SELECTED PROJECTS — sharper neon typography and richer collectible project cards */
+.work-head h2{
+ font-family:"Manrope",sans-serif!important;
+ font-weight:900!important;
+ letter-spacing:-.095em!important;
+ line-height:.88!important;
+}
+.work-head h2 span{
+ color:#aafff2!important;
+ -webkit-text-stroke:1px rgba(255,255,255,.18);
+ text-shadow:0 0 7px #aafff2aa,0 0 19px #65f5ff88,0 0 38px #d9ff6260!important;
+}
+.project{
+ --project:#d9ff62;
+ background:linear-gradient(145deg,#30204e 0%,#211632 58%,#382052 100%)!important;
+ color:#fff9f4!important;
+ border:1px solid rgba(255,255,255,.3)!important;
+ box-shadow:0 8px 0 #1b103b,0 25px 48px rgba(28,9,57,.48),inset 0 1px 0 #ffffff55!important;
+}
+.project:after{
+ content:"";position:absolute;inset:-45% auto -45% -70%;width:48%;
+ background:linear-gradient(90deg,transparent,rgba(255,255,255,.19),transparent);
+ transform:skewX(-18deg);opacity:0;pointer-events:none;z-index:1;
+}
+.work-cards-dealt .project:after{animation:projectShine 1.05s .65s ease-out both}
+@keyframes projectShine{0%{left:-70%;opacity:0}18%{opacity:1}100%{left:140%;opacity:0}}
+.project:nth-child(1){--project:#d9ff62}
+.project:nth-child(2){--project:#65f4ff}
+.project:nth-child(3){--project:#ff83d4}
+.project-top,.project-top b{color:#f7eaff!important}
+.project-main strong{color:#fff!important;text-shadow:0 4px 18px #08031366}
+.project-main small{color:var(--project)!important}
+.project-bottom{color:#fff!important;border-top:1px solid rgba(255,255,255,.38)!important}
+.project-bottom b{color:var(--project)!important}
+.project:hover,.project.reveal.is-visible:hover{
+ color:#fff!important;
+ box-shadow:0 11px 0 #1b103b,0 34px 58px rgba(18,5,40,.62),0 0 28px color-mix(in srgb,var(--project) 38%,transparent),inset 0 1px 0 #ffffff77!important;
+}
+.project:hover:before{opacity:.18;transform:scaleY(1)}
+.project-list:before,.project-list:after{
+ background:linear-gradient(145deg,#49306a,#251735 70%)!important;
+ border:1px solid rgba(255,255,255,.26)!important;
+ box-shadow:0 12px 0 #1b103b,0 25px 48px #18092e66!important;
+}
+.project-list:after{background:linear-gradient(145deg,#49306a,#251735 70%)!important}
+@media(max-width:760px){
+ .work-head h2{font-size:clamp(47px,11.5vw,68px)!important;line-height:.91!important}
+ .project{box-shadow:0 6px 0 #1b103b,0 18px 30px rgba(28,9,57,.5),inset 0 1px 0 #ffffff55!important}
+ .project-main strong{font-size:clamp(16px,4.8vw,25px)!important}
+}
+@media(prefers-reduced-motion:reduce){.project:after{display:none}.work-cards-dealt .project:after{animation:none}}
+
 </style>
 </head>
 <body>
