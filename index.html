@@ -1575,6 +1575,24 @@ html body .contact::after{
  .work .project.project-entered{animation:none!important;opacity:1!important;transform:none!important}
 }
 
+
+/* Align the lime-yellow number circles perfectly with their step numbers */
+.approach .step{grid-template-columns:52px minmax(0,1fr)!important;align-items:center!important;column-gap:18px!important}
+.approach .step-no{
+ width:42px!important;height:42px!important;min-width:42px!important;
+ padding:0!important;margin:0!important;display:flex!important;
+ align-items:center!important;justify-content:center!important;
+ box-sizing:border-box!important;border-radius:50%!important;
+ background:#d9f36a!important;color:#21172d!important;
+ border:1px solid #21172d!important;opacity:1!important;
+ font:700 12px/1 var(--mono)!important;text-align:center!important;
+ position:relative!important;top:0!important;transform:none!important;
+}
+@media(max-width:760px){
+ .approach .step{grid-template-columns:46px minmax(0,1fr)!important;column-gap:13px!important}
+ .approach .step-no{width:38px!important;height:38px!important;min-width:38px!important}
+}
+
 </style>
 </head>
 <body>
