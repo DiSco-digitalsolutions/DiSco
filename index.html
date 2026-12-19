@@ -613,29 +613,24 @@ body{background:var(--paper);color:var(--ink)}
 @keyframes propHover{0%,100%{translate:0 0}50%{translate:0 -12px}}
 @media(max-width:700px){.prop-stack{scale:.78}.prop-book{scale:.78}.prop-phone{scale:.78}.prop-window{scale:.78}}
 
-/* VIAJE-inspired editorial graphics: bold type, layered shapes and print-like texture */
-.card-art{right:2.5%;top:8%;width:38%;height:84%;display:grid;place-items:center;opacity:.92;transform:translateZ(65px)}
-.card-art:before{content:"";position:absolute;width:88%;height:82%;border-radius:48% 52% 44% 56%;background:radial-gradient(circle,currentColor 1.15px,transparent 1.6px);background-size:12px 12px;opacity:.18;transform:rotate(-13deg)}
-.card-art:after{content:"";position:absolute;width:68%;height:68%;border:2px solid currentColor;opacity:.38;transform:rotate(28deg) translate(10px,-4px);clip-path:polygon(0 0,100% 0,100% 72%,72% 100%,0 100%)}
-.card-art .photo-object,.card-art .prop-caption{display:none}
-.scene-one .card-art:before{content:"01";width:auto;height:auto;background:none;font:900 clamp(145px,19vw,260px)/.8 var(--display);letter-spacing:-.13em;color:transparent;-webkit-text-stroke:2px currentColor;opacity:.78;transform:rotate(-9deg)}
-.scene-two .card-art:before{content:"02";width:auto;height:auto;background:none;font:900 clamp(145px,19vw,260px)/.8 var(--display);letter-spacing:-.13em;color:transparent;-webkit-text-stroke:2px currentColor;opacity:.72;transform:rotate(8deg)}
-.scene-three .card-art:before{content:"03";width:auto;height:auto;background:none;font:900 clamp(145px,19vw,260px)/.8 var(--display);letter-spacing:-.13em;color:transparent;-webkit-text-stroke:2px currentColor;opacity:.72;transform:rotate(-8deg)}
-.scene-four .card-art:before{content:"04";width:auto;height:auto;background:none;font:900 clamp(145px,19vw,260px)/.8 var(--display);letter-spacing:-.13em;color:transparent;-webkit-text-stroke:2px currentColor;opacity:.72;transform:rotate(9deg)}
-.scene-one .card-art:after{background:linear-gradient(135deg,transparent 45%,currentColor 46% 48%,transparent 49%),repeating-linear-gradient(135deg,transparent 0 12px,currentColor 12px 13px);border-radius:50% 10% 50% 10%}
-.scene-two .card-art:after{width:74%;height:54%;border-width:3px;border-radius:50%;transform:rotate(-24deg)}
-.scene-three .card-art:after{width:72%;height:72%;border-radius:50%;border-style:dashed;transform:rotate(18deg)}
-.scene-four .card-art:after{width:74%;height:62%;border-radius:0 45% 0 45%;transform:rotate(-18deg)}
-@media(max-width:700px){.card-art{width:45%;height:48%;top:auto;right:0;bottom:8%;opacity:.58}.card-art:before{font-size:clamp(100px,28vw,155px)!important}.card-art:after{width:72%;height:65%}}
-
-
-
-/* Desktop: bring the intro deck up and remove the unused vertical canvas */
+/* Clean editorial card art: remove decorative objects and give copy room */
+.card-art{display:none!important}
+.film-scene{overflow:hidden}
+.film-copy{width:min(850px,76%);position:relative;z-index:2}
+.film-headline{max-width:900px}
+.film-support{max-width:470px}
+.scene-one .film-headline .has-word{display:inline-block;color:var(--card-ink);font-style:normal;font-weight:950;letter-spacing:-.075em}
 @media(min-width:761px){
- .film-intro{min-height:0;height:auto;padding:77px 0 14px;justify-content:flex-start}
- .film-topline{margin-bottom:9px}
- .film-stage{height:clamp(390px,54vh,490px)}
- .film-bottom{margin-top:9px}
+ .film-intro{min-height:100svh;padding:clamp(24px,4vh,44px) 0 18px;justify-content:center}
+ .film-topline{margin-bottom:clamp(8px,1.5vh,16px)}
+ .film-stage{height:clamp(390px,61vh,540px)}
+ .film-bottom{margin-top:clamp(8px,1.5vh,16px)}
+ .film-copy{width:78%}
+}
+@media(max-width:760px){
+ .film-intro{padding-top:24px}
+ .film-stage{height:clamp(440px,68svh,540px);min-height:440px}
+ .film-copy{width:100%}
 }
 </style>
 </head>
@@ -654,7 +649,7 @@ body{background:var(--paper);color:var(--ink)}
  <div class="film-stage" id="film-stage">
   <article class="film-scene scene-one is-active" aria-label="Every business has something worth sharing">
    <span class="film-kicker">EVERY BUSINESS HAS SOMETHING WORTH SHARING</span>
-   <div class="film-copy"><h1 class="film-headline"><span>Every business</span><span class="film-outline">has something</span><em>worth sharing.</em></h1></div>
+   <div class="film-copy"><h1 class="film-headline"><span>Every business</span><span class="film-outline"><span class="has-word">has</span> something</span><em>worth sharing.</em></h1></div>
    <p class="film-support">But explaining it all, every single time, isn’t easy.</p>
    <div class="card-art" aria-hidden="true"></div>
   </article>
