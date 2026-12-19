@@ -101,12 +101,12 @@ button{font:inherit}
 .deck-button{width:38px;height:38px;border:1px solid var(--line);border-radius:50%;background:transparent;color:var(--ink);cursor:pointer;transition:background .25s,color .25s,transform .25s}
 .deck-button:hover{background:var(--ink);color:white;transform:translateY(-2px)}
 /* SERVICES — the first full section after the deck */
-.services{position:relative;background:var(--plum);color:#fffaf2;padding:120px 0 128px;overflow:hidden;isolation:isolate;clip-path:inset(5% 2% 5% 2% round 30px);transition:clip-path 1.15s var(--ease)}
+.services{position:relative;background:#211a3b;color:#fffaf2;padding:88px 0 88px;overflow:hidden;isolation:isolate;clip-path:inset(5% 2% 5% 2% round 30px);transition:clip-path 1.15s var(--ease)}
 .services.is-visible{clip-path:inset(0 0 0 0 round 0)}
  /* Keep the first section reveal clean during the intro auto-scroll. */
  .services{clip-path:inset(0 0 0 0 round 0)!important;transition:none!important}
-.services:before{content:"";position:absolute;width:420px;height:420px;right:-170px;top:-140px;border:1px solid #ffffff28;border-radius:47% 53% 60% 40%;transform:rotate(25deg);z-index:-1}
-.services:after{content:"✳";position:absolute;right:7%;bottom:-.24em;font:400 clamp(180px,30vw,390px)/1 var(--display);color:#ffffff08;transform:rotate(-15deg);z-index:-1;pointer-events:none}
+.services:before{content:none!important}
+.services:after{content:none!important}
 .services-wrap{position:relative;z-index:1}
 .services-head{display:grid;grid-template-columns:1.15fr .65fr;gap:50px;align-items:end;margin-bottom:60px}
 .services-head h2{font:700 clamp(62px,9vw,122px)/.82 var(--display);letter-spacing:-.105em;margin:17px 0 0}
@@ -641,8 +641,8 @@ body{background:var(--paper);color:var(--ink)}
 .services-head{position:relative;isolation:isolate}
 .services-head:after{content:none!important}
 .services-grid{
- display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:repeat(2,230px);
- gap:18px 10px;position:relative;isolation:isolate;align-items:start;padding:10px 0 24px;
+ display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:repeat(2,190px);
+ gap:12px 10px;position:relative;isolation:isolate;align-items:start;padding:2px 0 10px;
 }
 .services-grid:before{content:none!important}
 .service-card,.service-card:nth-child(1){
@@ -653,7 +653,7 @@ body{background:var(--paper);color:var(--ink)}
 }
 .service-card:nth-child(1){grid-column:9 / span 4;grid-row:1;margin-top:24px;rotate:1.5deg}
 .service-card:nth-child(2){grid-column:1 / span 4;grid-row:1;margin-top:48px;rotate:-1.7deg}
-.service-card:nth-child(3){grid-column:5 / span 4;grid-row:1;margin-top:2px;rotate:.8deg}
+.service-card:nth-child(3){grid-column:6 / span 3;grid-row:1;margin-top:2px;rotate:.8deg}
 .service-card:nth-child(4){grid-column:2 / span 4;grid-row:2;margin-top:10px;rotate:1.2deg}
 .service-card:nth-child(5){grid-column:9 / span 4;grid-row:2;margin-top:22px;rotate:-1.2deg}
 .service-card:nth-child(6){grid-column:6 / span 4;grid-row:2;margin-top:0;rotate:-.7deg}
@@ -682,12 +682,12 @@ body{background:var(--paper);color:var(--ink)}
 .services-grid .service-card.is-picked{z-index:5;transform:translateY(-9px) translateZ(12px) scale(1.025);rotate:0deg;box-shadow:0 22px 36px #09051d48,0 5px 12px #09051d25}
 .services-grid .service-card.is-picked .service-card-content{max-width:100%}
 @media(max-width:760px){
- .services{padding:82px 0 82px}
+ .services{padding:62px 0 62px}
  .services-head{grid-template-columns:1fr;gap:14px;margin-bottom:16px}
  .services-head h2{font-size:clamp(48px,12vw,70px);margin-top:8px}
  .services-intro{font-size:11px;line-height:1.5;max-width:100%}
  .services-head:after{top:-14px;height:calc(100% + 40px);opacity:.15}
- .services-grid{grid-template-columns:repeat(6,minmax(0,1fr));grid-template-rows:repeat(3,170px);gap:12px 5px;padding:18px 0 14px}
+ .services-grid{grid-template-columns:repeat(6,minmax(0,1fr));grid-template-rows:repeat(3,150px);gap:9px 5px;padding:10px 0 8px}
  .services-grid:before{content:none!important}
  .service-card:nth-child(1){--thread:28px}
  .service-card:nth-child(2){--thread:40px}
@@ -698,7 +698,7 @@ body{background:var(--paper);color:var(--ink)}
  .service-card,.service-card:nth-child(1){height:132px;min-height:132px;padding:11px 9px;border-radius:10px}
  .service-card:nth-child(1){grid-column:4 / span 3;grid-row:1;margin-top:12px;rotate:1.5deg}
  .service-card:nth-child(2){grid-column:1 / span 3;grid-row:1;margin-top:30px;rotate:-1.7deg}
- .service-card:nth-child(3){grid-column:3 / span 3;grid-row:2;margin-top:0;rotate:1deg}
+ .service-card:nth-child(3){grid-column:4 / span 3;grid-row:2;margin-top:0;rotate:1deg}
  .service-card:nth-child(4){grid-column:1 / span 3;grid-row:2;margin-top:22px;rotate:1.3deg}
  .service-card:nth-child(5){grid-column:4 / span 3;grid-row:3;margin-top:4px;rotate:-1.3deg}
  .service-card:nth-child(6){grid-column:1 / span 3;grid-row:3;margin-top:14px;rotate:-.8deg}
@@ -903,16 +903,24 @@ body{background:var(--paper);color:var(--ink)}
  intro.addEventListener('pointerup',e=>{if(!dragging)return;dragging=false;intro.querySelector('.film-stage').classList.remove('is-dragging');const dx=pointerStart-e.clientX,dy=pointerY-e.clientY;if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(dy)){stopAuto();if(dx>0)next(true);else previous(true);manual=false;if(timer)clearTimeout(timer);timer=setTimeout(()=>{if(!finished){next();if(active<cards.length-1)schedule()}},5200)}});
  intro.addEventListener('pointercancel',()=>{dragging=false;intro.querySelector('.film-stage').classList.remove('is-dragging')});
  document.addEventListener('keydown',e=>{if(document.activeElement&&['INPUT','TEXTAREA'].includes(document.activeElement.tagName))return;if(e.key==='ArrowDown'&&window.scrollY<intro.offsetHeight){if(active<cards.length-1){stopAuto();next()}}if(e.key==='ArrowUp'&&window.scrollY<intro.offsetHeight&&active>0){stopAuto();previous()}});
- // Restore the subtle click-to-lift interaction without hiding the other cards.
+ // A selected service card lifts; clicking anywhere outside resets the whole group.
  const serviceGrid=document.querySelector('.services-grid');
  if(serviceGrid){
-  serviceGrid.querySelectorAll('.service-card').forEach(card=>{
-   card.addEventListener('click',()=>{
+  const serviceCards=[...serviceGrid.querySelectorAll('.service-card')];
+  function resetServiceCards(){
+   serviceCards.forEach(item=>item.classList.remove('is-picked'));
+   serviceGrid.classList.remove('has-selection');
+  }
+  serviceCards.forEach(card=>{
+   card.addEventListener('click',event=>{
+    event.stopPropagation();
     const wasPicked=card.classList.contains('is-picked');
-    serviceGrid.querySelectorAll('.service-card').forEach(item=>item.classList.remove('is-picked'));
-    if(!wasPicked)card.classList.add('is-picked');
-    serviceGrid.classList.toggle('has-selection',!wasPicked);
+    resetServiceCards();
+    if(!wasPicked){card.classList.add('is-picked');serviceGrid.classList.add('has-selection')}
    });
+  });
+  document.addEventListener('click',event=>{
+   if(!event.target.closest('.service-card'))resetServiceCards();
   });
  }
  // Contact selector modal
