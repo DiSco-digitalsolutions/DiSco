@@ -1056,6 +1056,23 @@ header.topbar{position:relative!important;z-index:20!important}
  #film-intro .film-scenes::before,#film-intro .film-scenes::after{transform:none!important}
 }
 
+
+/* One consistent sticky rail; incoming cards physically stack over earlier cards. */
+#film-intro .film-scenes{position:relative!important;display:block!important;overflow:visible!important;isolation:isolate!important;padding:2vh 0 8vh!important}
+#film-intro .film-scene{position:sticky!important;top:6.5svh!important;height:60svh!important;min-height:390px!important;max-height:560px!important;margin:0 auto 38vh!important;transform-style:preserve-3d!important;transform-origin:center top!important;backface-visibility:hidden!important;will-change:transform,filter!important;opacity:1!important;visibility:visible!important}
+#film-intro .film-scene:nth-child(n){top:6.5svh!important}
+#film-intro .film-scene .film-kicker,#film-intro .film-scene .film-headline,#film-intro .film-scene .film-headline span,#film-intro .film-scene .film-headline em,#film-intro .film-scene .film-headline .film-char,#film-intro .film-scene p,#film-intro .film-scene .film-link,#film-intro .film-scene .film-continue{opacity:1!important;visibility:visible!important;clip-path:none!important;animation:none!important;transition:none!important;transform:none!important}
+#film-intro .film-scenes::before,#film-intro .film-scenes::after{position:sticky!important;display:block!important;height:9px!important;z-index:9!important;pointer-events:none!important;transform:translateY(calc(var(--stack-progress,0)*-26px)) scaleX(calc(1 - var(--stack-progress,0)*.1))!important;transition:none!important}
+#film-intro .film-scenes::before{top:4.5svh!important;margin:0 auto -2px!important;width:96%!important}
+#film-intro .film-scenes::after{top:4.8svh!important;margin:0 auto -9px!important;width:91%!important}
+@media(max-width:760px){
+ #film-intro{padding:12px 10px 6vh!important}
+ #film-intro .film-scene{height:57svh!important;min-height:350px!important;max-height:460px!important;margin-bottom:32vh!important;padding:20px 17px!important;border-radius:19px!important}
+ #film-intro .film-scene:nth-child(n){top:5svh!important}
+ #film-intro .film-headline{font-size:clamp(31px,8.2vw,53px)!important;line-height:.96!important}
+ #film-intro .film-scene p{font-size:13px!important;max-width:94%!important}
+}
+
 </style>
 </head>
 <body>
@@ -1201,27 +1218,38 @@ if('IntersectionObserver' in window&&!window.matchMedia('(prefers-reduced-motion
  else play();
 })();
 
-/* 3D sticky film deck — all copy stays visible; scrolling controls the stack. */
+/* Scroll-driven 3D deck: each incoming card pushes the previous card back. */
 (function(){
  const intro=document.getElementById('film-intro');
  if(!intro)return;
+ const deck=intro.querySelector('.film-scenes');
  const cards=[...intro.querySelectorAll('.film-scene')];
+ if(!deck||!cards.length)return;
+ const clamp=(v,min,max)=>Math.max(min,Math.min(max,v));
+ let raf=0;
  const update=()=>{
-   const vh=window.innerHeight||800;
-   let stackProgress=0;
-   cards.forEach((card,i)=>{
-     const rect=card.getBoundingClientRect();
-     const stickyTop=(parseFloat(getComputedStyle(card).top)||0);
-     const progress=Math.max(0,Math.min(1,(stickyTop+vh*.42-rect.top)/(vh*.42)));
-     if(i===0)stackProgress=progress;
-     card.style.setProperty('--deck-progress',progress.toFixed(3));
-     card.style.transform='perspective(1500px) translate3d(0,'+(-progress*16)+'px,'+(-progress*150)+'px) rotateX('+(progress*5)+'deg) scale('+(1-progress*.06)+')';
-     card.style.filter='brightness('+(1-progress*.16)+')';
-   });
-   intro.querySelector('.film-scenes').style.setProperty('--stack-progress',stackProgress.toFixed(3));
+  raf=0;
+  const vh=window.innerHeight||800;
+  const stickyTop=vh*.065;
+  cards.forEach((card,i)=>{
+   const next=cards[i+1];
+   let progress=0;
+   if(next){
+    const nextTop=next.getBoundingClientRect().top;
+    progress=clamp((vh*.92-nextTop)/(vh*.92-stickyTop),0,1);
+   }
+   card.style.setProperty('--deck-progress',progress.toFixed(3));
+   card.style.zIndex=String(i+1);
+   card.style.transform='perspective(1600px) translate3d(0,'+(-progress*22)+'px,'+(-progress*170)+'px) rotateX('+(progress*5)+'deg) scale('+(1-progress*.075)+')';
+   card.style.filter='brightness('+(1-progress*.18)+')';
+  });
+  const first=cards[0];
+  const next=cards[1];
+  const p=next?clamp((vh*.92-next.getBoundingClientRect().top)/(vh*.92-stickyTop),0,1):0;
+  deck.style.setProperty('--stack-progress',p.toFixed(3));
  };
- let ticking=false;
- window.addEventListener('scroll',()=>{if(!ticking){requestAnimationFrame(()=>{update();ticking=false});ticking=true}},{passive:true});
- window.addEventListener('resize',update,{passive:true});
+ const requestUpdate=()=>{if(!raf)raf=requestAnimationFrame(update)};
+ window.addEventListener('scroll',requestUpdate,{passive:true});
+ window.addEventListener('resize',requestUpdate,{passive:true});
  update();
 })();;</script>
