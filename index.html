@@ -1192,6 +1192,36 @@ header.topbar{position:relative!important;z-index:20!important}
  #film-intro .film-scene .film-headline{line-height:.98!important}
  #film-intro .film-scene p{margin-top:8px!important;line-height:1.4!important}
 }
+
+/* Final visual polish: sharper typography, richer colour and a clearer scroll cue. */
+#film-intro .film-scene{border-radius:clamp(20px,2.4vw,34px)!important;overflow:hidden!important;box-shadow:0 28px 70px #170d2730, inset 0 1px 0 #ffffff55!important}
+#film-intro .scene-one{background:radial-gradient(ellipse at 88% 15%,#fff6a6 0,transparent 31%),linear-gradient(128deg,#d6ff65 0%,#a8e6a0 48%,#b5e8df 100%)!important;color:#171b19!important}
+#film-intro .scene-two{background:radial-gradient(ellipse at 12% 88%,#ffb0d4 0,transparent 36%),linear-gradient(128deg,#5b3cbb 0%,#8c5bd7 52%,#d18be8 100%)!important;color:#fff9ff!important}
+#film-intro .scene-three{background:radial-gradient(ellipse at 86% 16%,#fff0a0 0,transparent 32%),linear-gradient(128deg,#ff805c 0%,#ff9a72 48%,#f7b6a5 100%)!important;color:#241713!important}
+#film-intro .scene-four{background:radial-gradient(ellipse at 88% 12%,#b6f2ff 0,transparent 30%),linear-gradient(128deg,#211c45 0%,#49316f 56%,#824b91 100%)!important;color:#fffaff!important}
+#film-intro .film-kicker{font-size:clamp(10px,.82vw,12px)!important;font-weight:800!important;letter-spacing:.19em!important;opacity:.78!important}
+#film-intro .film-headline{font-size:clamp(42px,7.8vw,104px)!important;font-weight:900!important;letter-spacing:-.065em!important;line-height:.88!important;text-wrap:balance!important}
+#film-intro .film-headline span,#film-intro .film-headline em{display:block!important}
+#film-intro .film-headline em{font-style:normal!important;font-weight:900!important;letter-spacing:-.07em!important}
+#film-intro .film-outline{-webkit-text-stroke:1.5px currentColor!important;-webkit-text-fill-color:transparent!important}
+#film-intro .film-scene p{font-size:clamp(14px,1.25vw,17px)!important;font-weight:520!important;letter-spacing:-.015em!important;line-height:1.5!important;max-width:43ch!important;opacity:.88!important}
+#film-intro .scene-two .film-outline{-webkit-text-stroke-color:#fff!important}
+#film-intro .scene-four .film-outline{-webkit-text-stroke-color:#fff!important}
+#film-intro .film-link{border:1px solid #24171355!important;background:#fff3!important;backdrop-filter:blur(12px)!important;border-radius:999px!important;padding:12px 18px!important;font-weight:750!important}
+#film-intro .film-continue{display:inline-flex!important;align-items:center!important;gap:14px!important;border-radius:999px!important;padding:13px 19px!important;font-size:11px!important;font-weight:850!important;letter-spacing:.1em!important;box-shadow:0 8px 22px #0002!important}
+#film-intro .film-bottom{display:flex!important;align-items:center!important;gap:14px!important;margin:clamp(22px,3.5vh,38px) auto 0!important;padding:0 2px!important;max-width:1320px!important;color:#211b24!important;font-size:10px!important;font-weight:850!important;letter-spacing:.16em!important}
+#film-intro .film-bottom>span:first-child{white-space:nowrap!important}
+#film-intro .film-progress{height:2px!important;flex:1!important;max-width:180px!important;border-radius:4px!important;overflow:hidden!important;background:#211b2438!important}
+#film-intro .film-progress i{display:block!important;height:100%!important;width:25%!important;border-radius:4px!important;background:#211b24!important;transition:width .35s ease!important}
+#film-intro .film-bottom>span:last-child{white-space:nowrap!important;font-variant-numeric:tabular-nums!important}
+@media(max-width:760px){
+ #film-intro .film-headline{font-size:clamp(39px,10.4vw,66px)!important;letter-spacing:-.07em!important}
+ #film-intro .film-scene p{font-size:14px!important;max-width:32ch!important}
+ #film-intro .film-kicker{font-size:9px!important;letter-spacing:.15em!important}
+ #film-intro .film-bottom{gap:9px!important;margin-top:20px!important;font-size:8px!important;letter-spacing:.1em!important}
+ #film-intro .film-progress{max-width:100px!important}
+ #film-intro .film-continue{font-size:10px!important;padding:12px 15px!important}
+}
 </style>
 </head>
 <body>
@@ -1205,7 +1235,7 @@ header.topbar{position:relative!important;z-index:20!important}
     <article class="film-scene scene-three"><span class="film-kicker">MEET YOUR NEW INTRODUCTION</span><h2 class="film-headline"><span>A single link.</span><em>A bigger impression.</em></h2><p>One place to show what you do, tell your story and help people find you.</p><div class="film-link"><span>yourbusiness.com</span><b>↗</b></div></article>
     <article class="film-scene scene-four"><span class="film-kicker">MAKE YOUR BUSINESS EASY TO REMEMBER</span><h2 class="film-headline"><span>One link.</span><span class="film-outline">A bigger</span><em>opportunity.</em></h2><p>Make every introduction count. Make your business easier to discover.</p><a class="film-continue" href="#services">DISCOVER WHAT WE DO <b>↓</b></a></article>
   </div>
-  <div class="film-bottom"><span>SCROLL TO EXPLORE</span><span class="film-progress"><i></i></span><span>01 — 04</span></div>
+  <div class="film-bottom"><span>SCROLL TO EXPLORE <b aria-hidden="true">↓</b></span><span class="film-progress"><i></i></span><span>01 / 04</span></div>
   <div class="film-orb film-orb-a"></div><div class="film-orb film-orb-b"></div>
 </section>
 <section class="wrap hero"><div class="hero-copy"><div class="hero-kicker eyebrow"><i class="dot"></i> DIGITAL SOLUTIONS STUDIO · INDIA</div><h1><span>Ideas</span><span class="outline">in motion.</span></h1><div class="hero-bottom"><p>Big ideas deserve more than a basic website. We make digital experiences people remember.</p><a class="round-link" href="#about" aria-label="Explore DiSco">↘</a></div></div><div class="art-stage" aria-hidden="true"><div class="shape-orbit"><div class="shape-ring"></div><div class="shape-ring two"></div><div class="shape-core"><div class="shape-cut"></div></div><span class="spark one">✳</span><span class="spark two">✳</span></div><div class="art-note">Good ideas deserve<br>good digital homes.</div></div></section>
@@ -1371,7 +1401,7 @@ if('IntersectionObserver' in window&&!window.matchMedia('(prefers-reduced-motion
   const target=window.scrollY+cards[index].getBoundingClientRect().top-stickyTop;
   autoActive=true;
   window.scrollTo({top:target,behavior:'smooth'});
-  autoTimer=setTimeout(()=>{schedule();if(!userInterrupted)autoTimer=setTimeout(()=>autoStep(index+1),850)},1150);
+  autoTimer=setTimeout(()=>{schedule();if(!userInterrupted)autoTimer=setTimeout(()=>autoStep(index+1),500)},900);
  }
  const introTop=intro.getBoundingClientRect().top+window.scrollY;
  const startAuto=()=>{if(userInterrupted||autoActive)return;if(window.scrollY+window.innerHeight>introTop+60)autoStep(1)};
